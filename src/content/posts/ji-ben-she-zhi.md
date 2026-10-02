@@ -1,7 +1,7 @@
 ---
 title: "基本设置"
 published: 2025-01-01
-description: "RCCAPB2PeriphClockCmdRCCAPB2PeriphGPIOX,ENABLE;"
+description: "记录 STM32 标准外设库中开启 GPIO 时钟与初始化输出引脚的代码片段，作为阅读电机控制前的基础。端口和引脚仍使用占位符，参数说明尚待补齐；当前没有完整接线与板上测试记录。"
 tags:
   - "STM32"
   - "GPIO"
@@ -12,7 +12,17 @@ categoryPath:
   - "学习记录"
   - "STM32"
 draft: false
+slug: ji-ben-she-zhi
+updated: 2026-09-29
+topics: [embedded]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: false
 ---
+
+本文使用 STM32 标准外设库片段说明 GPIO 时钟与初始化。`GPIOX`、`GPIO_Pin_x` 等仍是占位符，需结合具体芯片、端口与原理图替换；尚无板上测试记录。
 
 # 1.开启时钟以及初始化GPIO口
 ---
@@ -41,3 +51,7 @@ GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 GPIO_Init(GPIOX,&GPIO_InitStructure);
 ```
 **具体代码解释：**
+
+## 继续阅读
+
+[返回嵌入式与控制专题](/topics/embedded/) · [上一篇](/posts/gpio/) · [下一篇](/posts/dian-ji-qu-dong/)

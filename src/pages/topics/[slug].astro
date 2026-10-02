@@ -1,0 +1,31 @@
+---
+import NoteItem from "@components/NoteItem.astro";
+import ResourceCard from "@components/ResourceCard.astro";
+import Layout from "@layouts/Layout.astro";
+import { getKnowledge, type KnowledgeTopic } from "@utils/content-utils";
+export async function getStaticPaths() {
+	return (await getKnowledge()).topics.map((topic) => ({
+		params: { slug: topic.slug },
+		props: { topic },
+	}));
+}
+interface Props {
+	topic: KnowledgeTopic;
+}
+const { topic } = Astro.props;
+const knowledge = await getKnowledge();
+const resourceIds = new Set(topic.posts.flatMap((post) => post.data.resources));
+const resources = knowledge.resources.filter(
+	(resource) =>
+		resourceIds.has(resource.id) ||
+		topic.posts.some((post) => post.slug === resource.noteSlug),
+);
+---
+<Layout title={topic.title} description={topic.description} section="学习专题">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="/topics/">全部专题</a><span aria-hidden="true">/</span><span>{topic.title}</span></nav>
+  <header class="page-header"><h1>{topic.title}</h1><p>{topic.description}</p><span class="stat-pill">{topic.posts.length} 篇笔记</span></header>
+  <aside class="panel topic-overview"><h2>开始之前</h2><p>{topic.prerequisites}</p><p class="small muted">建议按下面的顺序阅读，也可以直接进入当前需要的内容。</p></aside>
+  <section aria-labelledby="path-heading"><div class="section-heading"><h2 id="path-heading">阅读路径</h2><a class="text-link small" href={`/notes/?topic=${topic.slug}`}>筛选此专题 →</a></div>{topic.posts.length ? <ol class="topic-path panel">{topic.posts.map((post,index) => <li><NoteItem post={post} number={index+1}/></li>)}</ol> : <div class="empty-state panel"><h3>这个专题正在整理</h3><p>暂时没有公开笔记，可先浏览其他专题。</p></div>}</section>
+  {resources.length > 0 && <section aria-labelledby="resources-heading"><div class="section-heading"><h2 id="resources-heading">相关课程资料</h2><a class="text-link small" href="/resources/">全部资源 →</a></div><div class="resource-grid">{resources.map(resource => <ResourceCard resource={resource}/>)}</div></section>}
+</Layout>
+<style>.topic-overview {display:block;padding:0 0 0 1.5rem;margin-bottom:2rem}.topic-overview h2 {font-size:1.05rem;margin:0 0 .7rem}.topic-overview p {line-height:1.8}.topic-path {list-style:none;padding:0;margin:0}section+section {margin-top:2.5rem}</style>

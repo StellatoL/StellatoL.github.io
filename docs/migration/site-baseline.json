@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-09-29T13:15:22.227Z",
+  "source": "Pre-upgrade production build and committed content; do not regenerate from the upgraded site.",
+  "htmlPageCount": 30,
+  "posts": [
+    {
+      "url": "/posts/blog/",
+      "headings": [
+        {
+          "id": "构建您的数字第二大脑基于-obsidian-的本地化个人博客系统搭建指南",
+          "text": "构建您的数字第二大脑：基于 Obsidian 的本地化个人博客系统搭建指南#"
+        },
+        {
+          "id": "1-引言打造您的数字殿堂",
+          "text": "1. 引言：打造您的数字殿堂#"
+        },
+        {
+          "id": "11-重申目标",
+          "text": "1.1. 重申目标#"
+        },
+        {
+          "id": "12-概览构建之旅",
+          "text": "1.2. 概览：构建之旅#"
+        },
+        {
+          "id": "13-为何选择自托管与-obsidian-结合",
+          "text": "1.3. 为何选择自托管与 Obsidian 结合#"
+        },
+        {
+          "id": "2-基础选择核心技术栈甄选",
+          "text": "2. 基础选择：核心技术栈甄选#"
+        },
+        {
+          "id": "21-静态站点生成器-ssg-在-obsidian-工作流中的角色",
+          "text": "2.1. 静态站点生成器 (SSG) 在 Obsidian 工作流中的角色#"
+        },
+        {
+          "id": "22-必须保留的关键-obsidian-特性深度解析",
+          "text": "2.2. 必须保留的关键 Obsidian 特性深度解析#"
+        },
+        {
+          "id": "23-针对-obsidian-集成的-ssg-深度分析",
+          "text": "2.3. 针对 Obsidian 集成的 SSG 深度分析#"
+        },
+        {
+          "id": "3-实施指南使用-quartz-v4-构建您的博客",
+          "text": "3. 实施指南：使用 Quartz v4 构建您的博客#"
+        },
+        {
+          "id": "31-为何选择-quartz-v4",
+          "text": "3.1. 为何选择 Quartz v4#"
+        },
+        {
+          "id": "32-前置条件与安装",
+          "text": "3.2. 前置条件与安装#"
+        },
+        {
+          "id": "33-目录结构与核心配置-quartzconfigts",
+          "text": "3.3. 目录结构与核心配置 (quartz.config.ts)#"
+        },
+        {
+          "id": "34-obsidian-特有语法在-quartz-中的转换与呈现",
+          "text": "3.4. Obsidian 特有语法在 Quartz 中的转换与呈现#"
+        },
+        {
+          "id": "35-主题选择与基础定制",
+          "text": "3.5. 主题选择与基础定制#"
+        },
+        {
+          "id": "36-本地开发构建与预览",
+          "text": "3.6. 本地开发：构建与预览#"
+        },
+        {
+          "id": "37-高级定制-简述",
+          "text": "3.7. 高级定制 (简述)#"
+        },
+        {
+          "id": "4-将您的博客推向世界部署与远程访问",
+          "text": "4. 将您的博客推向世界：部署与远程访问#"
+        },
+        {
+          "id": "41-静态站点托管策略概览",
+          "text": "4.1. 静态站点托管策略概览#"
+        },
+        {
+          "id": "42-方案-a简化托管-github-pages-netlify-vercel",
+          "text": "4.2. 方案 A：简化托管 (GitHub Pages, Netlify, Vercel)#"
+        },
+        {
+          "id": "43-方案-b完全控制---vps-或家庭服务器自托管",
+          "text": "4.3. 方案 B：完全控制 - VPS 或家庭服务器自托管#"
+        },
+        {
+          "id": "44-方案-c本地服务器的安全隧道技术-ngrok-cloudflare-tunnel-frp",
+          "text": "4.4. 方案 C：本地服务器的安全隧道技术 (Ngrok, Cloudflare Tunnel, FRP)#"
+        },
+        {
+          "id": "5-加固您的堡垒自托管博客的基础安全防护",
+          "text": "5. 加固您的堡垒：自托管博客的基础安全防护#"
+        },
+        {
+          "id": "51-自托管应用的基本安全原则",
+          "text": "5.1. 自托管应用的基本安全原则#"
+        },
+        {
+          "id": "52-实现-https保障数据传输安全",
+          "text": "5.2. 实现 HTTPS：保障数据传输安全#"
+        },
+        {
+          "id": "53-防火墙配置在-linux-上使用-ufw",
+          "text": "5.3. 防火墙配置：在 Linux 上使用 UFW#"
+        },
+        {
+          "id": "54-入侵防御设置-fail2ban",
+          "text": "5.4. 入侵防御：设置 Fail2ban#"
+        },
+        {
+          "id": "55-定期软件更新与数据备份的重要性-重申",
+          "text": "5.5. 定期软件更新与数据备份的重要性 (重申)#"
+        },
+        {
+          "id": "6-结论启动并维护您的个人数字空间",
+          "text": "6. 结论：启动并维护您的个人数字空间#"
+        },
+        {
+          "id": "61-推荐路径总结",
+          "text": "6.1. 推荐路径总结#"
+        },
+        {
+          "id": "62-持续维护内容更新与未来展望",
+          "text": "6.2. 持续维护、内容更新与未来展望#"
+        },
+        {
+          "id": "63-最终的鼓励",
+          "text": "6.3. 最终的鼓励#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/c-yu-yan-han-shu-zuo-ye/",
+      "headings": [
+        {
+          "id": "题目一求和",
+          "text": "题目一：求和#"
+        },
+        {
+          "id": "程序如下",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目二求均方差",
+          "text": "题目二：求均方差#"
+        },
+        {
+          "id": "程序如下-1",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目三字符串加密",
+          "text": "题目三：字符串加密#"
+        },
+        {
+          "id": "程序如下-2",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目四万年历",
+          "text": "题目四：万年历#"
+        },
+        {
+          "id": "程序如下-3",
+          "text": "程序如下：#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/c-yu-yan-shu-ju-lei-xing-bian-ti-mu/",
+      "headings": [
+        {
+          "id": "题目一输出对应的数据类型",
+          "text": "题目一：输出对应的数据类型#"
+        },
+        {
+          "id": "程序如下",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目二显示身高",
+          "text": "题目二：显示身高#"
+        },
+        {
+          "id": "代码如下",
+          "text": "代码如下#"
+        },
+        {
+          "id": "题目三舍罕王的失算",
+          "text": "题目三：舍罕王的失算#"
+        },
+        {
+          "id": "代码如下-1",
+          "text": "代码如下#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/c-yu-yan-shu-zuo-ye/",
+      "headings": [
+        {
+          "id": "题目一计算总和",
+          "text": "题目一：计算总和#"
+        },
+        {
+          "id": "程序如下",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目二反转字符串",
+          "text": "题目二：反转字符串#"
+        },
+        {
+          "id": "程序如下-1",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目三最大最小元素",
+          "text": "题目三：最大最小元素#"
+        },
+        {
+          "id": "程序如下-2",
+          "text": "程序如下：#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/c-yu-yan-zhi-zhen-zuo-ye/",
+      "headings": [
+        {
+          "id": "题目一输出hello",
+          "text": "题目一：输出Hello#"
+        },
+        {
+          "id": "题目二输出tesla",
+          "text": "题目二：输出Tesla#"
+        },
+        {
+          "id": "题目三foreach",
+          "text": "题目三：ForEach#"
+        },
+        {
+          "id": "题目四memcpy-1",
+          "text": "题目四：Memcpy-1#"
+        },
+        {
+          "id": "题目五double",
+          "text": "题目五：double#"
+        },
+        {
+          "id": "题目六memcpy-2",
+          "text": "题目六：Memcpy-2#"
+        },
+        {
+          "id": "题目七mymax",
+          "text": "题目七：MyMax#"
+        },
+        {
+          "id": "这段代码找不到任何缺漏的地方感觉这个todo更像是一个注释什么的",
+          "text": "这段代码找不到任何缺漏的地方，感觉这个/TODO/更像是一个注释什么的#"
+        },
+        {
+          "id": "硬要说不足的地方就是三个compare函数中参数应该带const整个函数的功能性并没有缺失",
+          "text": "硬要说不足的地方，就是三个Compare函数中参数应该带const，整个函数的功能性并没有缺失#"
+        },
+        {
+          "id": "题目八指向指针的指针",
+          "text": "题目八：指向指针的指针#"
+        },
+        {
+          "id": "题目九swapmemory",
+          "text": "题目九：SwapMemory#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/da-wu-bi-ji/",
+      "headings": []
+    },
+    {
+      "url": "/posts/da-ying-ke-wen/",
+      "headings": [
+        {
+          "id": "大学英语四级cet-4考点深度剖析基于农业与环境文本的语言特征分析",
+          "text": "大学英语四级（CET-4）考点深度剖析：基于农业与环境文本的语言特征分析#"
+        },
+        {
+          "id": "1-引言",
+          "text": "1. 引言#"
+        },
+        {
+          "id": "11-报告目的",
+          "text": "1.1 报告目的#"
+        },
+        {
+          "id": "12-段落概述",
+          "text": "1.2 段落概述#"
+        },
+        {
+          "id": "13-与cet-4的关联性",
+          "text": "1.3 与CET-4的关联性#"
+        },
+        {
+          "id": "2-cet-4词汇分析-生词",
+          "text": "2. CET-4词汇分析 (生词)#"
+        },
+        {
+          "id": "21-cet-4词汇考查方法概述",
+          "text": "2.1 CET-4词汇考查方法概述#"
+        },
+        {
+          "id": "22-核心词汇详解",
+          "text": "2.2 核心词汇详解#"
+        },
+        {
+          "id": "3-cet-4搭配焦点-搭配",
+          "text": "3. CET-4搭配焦点 (搭配)#"
+        },
+        {
+          "id": "31-定义与重要性",
+          "text": "3.1 定义与重要性#"
+        },
+        {
+          "id": "32-段落中识别的搭配",
+          "text": "3.2 段落中识别的搭配#"
+        },
+        {
+          "id": "4-核心cet-4语法点-语法",
+          "text": "4. 核心CET-4语法点 (语法)#"
+        },
+        {
+          "id": "41-cet-4语法考查方法概述",
+          "text": "4.1 CET-4语法考查方法概述#"
+        },
+        {
+          "id": "42-a-动词时态与语态",
+          "text": "4.2 A. 动词时态与语态#"
+        },
+        {
+          "id": "43-b-情态动词-modal-verbs",
+          "text": "4.3 B. 情态动词 (Modal Verbs)#"
+        },
+        {
+          "id": "44-c-从句分析-clause-analysis",
+          "text": "4.4 C. 从句分析 (Clause Analysis)#"
+        },
+        {
+          "id": "5-cet-4句式结构解构-句式结构",
+          "text": "5. CET-4句式结构解构 (句式结构)#"
+        },
+        {
+          "id": "51-句式结构分析的重要性",
+          "text": "5.1 句式结构分析的重要性#"
+        },
+        {
+          "id": "52-句子1分析-us-agriculture-shows-us-how-bad-intensive-livestock-raising-is-for-people-animals-and-the-environment",
+          "text": "5.2 句子1分析: “US agriculture shows us how bad intensive livestock-raising is for people, animals and the environment.”#"
+        },
+        {
+          "id": "53-句子2分析-this-should-be-a-warning-sign-as-global-demand-for-livestock-products-increases-and-along-with-it-the-drive-to-intensify-the-inputs-into-what-have-been-traditional-mixed-agricultural-systems",
+          "text": "5.3 句子2分析: “This should be a warning sign as global demand for livestock products increases, and, along with it, the drive to intensify the inputs into what have been traditional mixed agricultural systems.”#"
+        },
+        {
+          "id": "54-连接词与衔接-connectors-and-cohesion",
+          "text": "5.4 连接词与衔接 (Connectors and Cohesion)#"
+        },
+        {
+          "id": "6-结论与cet-4学习策略",
+          "text": "6. 结论与CET-4学习策略#"
+        },
+        {
+          "id": "61-主要语言学要点总结",
+          "text": "6.1 主要语言学要点总结#"
+        },
+        {
+          "id": "62-综合学习方法",
+          "text": "6.2 综合学习方法#"
+        },
+        {
+          "id": "63-主动学习策略",
+          "text": "6.3 主动学习策略#"
+        },
+        {
+          "id": "64-cet-4特定部分建议",
+          "text": "6.4 CET-4特定部分建议#"
+        },
+        {
+          "id": "65-最终鼓励",
+          "text": "6.5 最终鼓励#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/dian-ji-qu-dong/",
+      "headings": [
+        {
+          "id": "基于stm32f103c8t6的机器人小车电机驱动与pid控制设计",
+          "text": "基于STM32F103C8T6的机器人小车电机驱动与PID控制设计#"
+        },
+        {
+          "id": "第1节stm32f103c8t6与机器人小车电机控制概述",
+          "text": "第1节：STM32F103C8T6与机器人小车电机控制概述#"
+        },
+        {
+          "id": "11-stm32f103c8t6微控制器概览",
+          "text": "1.1. STM32F103C8T6微控制器概览#"
+        },
+        {
+          "id": "12-差速驱动机器人小车",
+          "text": "1.2. 差速驱动机器人小车#"
+        },
+        {
+          "id": "13-电机驱动器的作用",
+          "text": "1.3. 电机驱动器的作用#"
+        },
+        {
+          "id": "第2节硬件搭建与注意事项",
+          "text": "第2节：硬件搭建与注意事项#"
+        },
+        {
+          "id": "21-选择电机驱动器ic",
+          "text": "2.1. 选择电机驱动器IC#"
+        },
+        {
+          "id": "211-l298n双h桥电机驱动器",
+          "text": "2.1.1. L298N双H桥电机驱动器#"
+        },
+        {
+          "id": "212-drv8833双h桥电机驱动器",
+          "text": "2.1.2. DRV8833双H桥电机驱动器#"
+        },
+        {
+          "id": "213-比较与推荐",
+          "text": "2.1.3. 比较与推荐#"
+        },
+        {
+          "id": "22-硬件连接图stm32f103c8t6与l298n及两路直流电机",
+          "text": "2.2. 硬件连接图：STM32F103C8T6与L298N及两路直流电机#"
+        },
+        {
+          "id": "23-电源注意事项",
+          "text": "2.3. 电源注意事项#"
+        },
+        {
+          "id": "24-可选但pid控制推荐-旋转编码器",
+          "text": "2.4. (可选但PID控制推荐) 旋转编码器#"
+        },
+        {
+          "id": "第3节stm32cubeide电机控制配置",
+          "text": "第3节：STM32CubeIDE电机控制配置#"
+        },
+        {
+          "id": "31-在stm32cubeide中设置新工程",
+          "text": "3.1. 在STM32CubeIDE中设置新工程#"
+        },
+        {
+          "id": "32-系统时钟配置",
+          "text": "3.2. 系统时钟配置#"
+        },
+        {
+          "id": "33-l298n方向控制的gpio配置",
+          "text": "3.3. L298N方向控制的GPIO配置#"
+        },
+        {
+          "id": "34-pwm速度控制的定时器配置",
+          "text": "3.4. PWM速度控制的定时器配置#"
+        },
+        {
+          "id": "35-表2stm32f103c8t6与l298n控制引脚映射示例",
+          "text": "3.5. 表2：STM32F103C8T6与L298N控制引脚映射示例#"
+        },
+        {
+          "id": "第4节实现机器人小车基本运动-c代码与hal库",
+          "text": "第4节：实现机器人小车基本运动 (C代码与HAL库)#"
+        },
+        {
+          "id": "41-工程结构与hal初始化",
+          "text": "4.1. 工程结构与HAL初始化#"
+        },
+        {
+          "id": "42-启动pwm信号",
+          "text": "4.2. 启动PWM信号#"
+        },
+        {
+          "id": "43-定义电机和方向类型-示例",
+          "text": "4.3. 定义电机和方向类型 (示例)#"
+        },
+        {
+          "id": "44-底层电机控制函数",
+          "text": "4.4. 底层电机控制函数#"
+        },
+        {
+          "id": "441-设置电机pwm速度函数",
+          "text": "4.4.1. 设置电机PWM速度函数#"
+        },
+        {
+          "id": "442-l298n电机方向控制函数",
+          "text": "4.4.2. L298N电机方向控制函数#"
+        },
+        {
+          "id": "45-高层机器人运动函数",
+          "text": "4.5. 高层机器人运动函数#"
+        },
+        {
+          "id": "46-主循环测试",
+          "text": "4.6. 主循环测试#"
+        },
+        {
+          "id": "第5节pid控制增强性能简介",
+          "text": "第5节：PID控制增强性能简介#"
+        },
+        {
+          "id": "51-为何需要pid开环控制的局限性",
+          "text": "5.1. 为何需要PID？开环控制的局限性#"
+        },
+        {
+          "id": "52-pid基本理论解释",
+          "text": "5.2. PID基本理论解释#"
+        },
+        {
+          "id": "53-反馈的必要性引入编码器",
+          "text": "5.3. 反馈的必要性：引入编码器#"
+        },
+        {
+          "id": "第6节stm32f103c8t6集成编码器",
+          "text": "第6节：STM32F103C8T6集成编码器#"
+        },
+        {
+          "id": "61-理解正交编码器",
+          "text": "6.1. 理解正交编码器#"
+        },
+        {
+          "id": "62-配置stm32定时器的编码器模式",
+          "text": "6.2. 配置STM32定时器的编码器模式#"
+        },
+        {
+          "id": "63-读取编码器计数并计算速度",
+          "text": "6.3. 读取编码器计数并计算速度#"
+        },
+        {
+          "id": "631-读取原始计数值",
+          "text": "6.3.1. 读取原始计数值#"
+        },
+        {
+          "id": "632-计算速度-例如每采样时间的脉冲数或rpm",
+          "text": "6.3.2. 计算速度 (例如，每采样时间的脉冲数或RPM)#"
+        },
+        {
+          "id": "633-c代码结构示例-编码器读取与速度计算",
+          "text": "6.3.3. C代码结构示例 (编码器读取与速度计算)#"
+        },
+        {
+          "id": "第7节实现电机pid速度控制-c代码与hal库",
+          "text": "第7节：实现电机PID速度控制 (C代码与HAL库)#"
+        },
+        {
+          "id": "71-pid数据结构定义",
+          "text": "7.1. PID数据结构定义#"
+        },
+        {
+          "id": "72-pid初始化函数-pid_init",
+          "text": "7.2. PID初始化函数 pid_init()#"
+        },
+        {
+          "id": "73-pid计算函数-pid_compute",
+          "text": "7.3. PID计算函数 pid_compute()#"
+        },
+        {
+          "id": "74-将pid输出应用于pwm占空比",
+          "text": "7.4. 将PID输出应用于PWM占空比#"
+        },
+        {
+          "id": "75-带pid的主控制循环",
+          "text": "7.5. 带PID的主控制循环#"
+        },
+        {
+          "id": "第8节pid控制器参数整定",
+          "text": "第8节：PID控制器参数整定#"
+        },
+        {
+          "id": "81-整定的目标",
+          "text": "8.1. 整定的目标#"
+        },
+        {
+          "id": "82-手动整定方法-试凑法",
+          "text": "8.2. 手动整定方法 (试凑法)#"
+        },
+        {
+          "id": "83-kpkikd对系统响应的影响",
+          "text": "8.3. Kp​,Ki​,Kd​对系统响应的影响#"
+        },
+        {
+          "id": "84-机器人小车pid整定实用技巧",
+          "text": "8.4. 机器人小车PID整定实用技巧#"
+        },
+        {
+          "id": "85-ziegler-nichols整定法-简述",
+          "text": "8.5. Ziegler-Nichols整定法 (简述)#"
+        },
+        {
+          "id": "第9节总结与展望",
+          "text": "第9节：总结与展望#"
+        },
+        {
+          "id": "91-成果总结",
+          "text": "9.1. 成果总结#"
+        },
+        {
+          "id": "92-完整示例代码结构-概念性",
+          "text": "9.2. 完整示例代码结构 (概念性)#"
+        },
+        {
+          "id": "93-后续增强建议",
+          "text": "9.3. 后续增强建议#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/dian-lu-bi-ji/",
+      "headings": []
+    },
+    {
+      "url": "/posts/diao-yan-bao-gao/",
+      "headings": [
+        {
+          "id": "光纤技术的发展与应用从原理到前沿展望",
+          "text": "光纤技术的发展与应用：从原理到前沿展望#"
+        },
+        {
+          "id": "1-引言",
+          "text": "1. 引言#"
+        },
+        {
+          "id": "光纤技术的核心地位",
+          "text": "光纤技术的核心地位#"
+        },
+        {
+          "id": "报告研究范围与结构",
+          "text": "报告研究范围与结构#"
+        },
+        {
+          "id": "2-光纤技术基础",
+          "text": "2. 光纤技术基础#"
+        },
+        {
+          "id": "21-光纤的定义工作原理与核心优势",
+          "text": "2.1. 光纤的定义、工作原理与核心优势#"
+        },
+        {
+          "id": "定义",
+          "text": "定义#"
+        },
+        {
+          "id": "工作原理全内反射",
+          "text": "工作原理：全内反射#"
+        },
+        {
+          "id": "核心优势",
+          "text": "核心优势#"
+        },
+        {
+          "id": "22-光纤的结构与组成材料",
+          "text": "2.2. 光纤的结构与组成材料#"
+        },
+        {
+          "id": "基本结构",
+          "text": "基本结构#"
+        },
+        {
+          "id": "光纤材料",
+          "text": "光纤材料#"
+        },
+        {
+          "id": "光纤的制造过程简介",
+          "text": "光纤的制造过程简介#"
+        },
+        {
+          "id": "23-光纤的主要类型与特性",
+          "text": "2.3. 光纤的主要类型与特性#"
+        },
+        {
+          "id": "按传输模式分类",
+          "text": "按传输模式分类#"
+        },
+        {
+          "id": "按折射率分布分类",
+          "text": "按折射率分布分类#"
+        },
+        {
+          "id": "特种光纤-specialty-fibers",
+          "text": "特种光纤 (Specialty Fibers)#"
+        },
+        {
+          "id": "3-光纤通信系统的关键组件",
+          "text": "3. 光纤通信系统的关键组件#"
+        },
+        {
+          "id": "31-光源技术从led到半导体激光器",
+          "text": "3.1. 光源技术：从LED到半导体激光器#"
+        },
+        {
+          "id": "概述",
+          "text": "概述#"
+        },
+        {
+          "id": "发光二极管-light-emitting-diodes---led",
+          "text": "发光二极管 (Light Emitting Diodes - LED)#"
+        },
+        {
+          "id": "半导体激光器-laser-diodes---ld",
+          "text": "半导体激光器 (Laser Diodes - LD)#"
+        },
+        {
+          "id": "垂直腔面发射激光器-vertical-cavity-surface-emitting-lasers---vcsel",
+          "text": "垂直腔面发射激光器 (Vertical Cavity Surface Emitting Lasers - VCSEL)#"
+        },
+        {
+          "id": "32-光电探测器光信号的接收与转换",
+          "text": "3.2. 光电探测器：光信号的接收与转换#"
+        },
+        {
+          "id": "概述-1",
+          "text": "概述#"
+        },
+        {
+          "id": "性能要求",
+          "text": "性能要求#"
+        },
+        {
+          "id": "主要类型",
+          "text": "主要类型#"
+        },
+        {
+          "id": "4-光纤技术的发展历程",
+          "text": "4. 光纤技术的发展历程#"
+        },
+        {
+          "id": "41-早期探索与理论奠基",
+          "text": "4.1. 早期探索与理论奠基#"
+        },
+        {
+          "id": "42-低损耗光纤的突破与商业化",
+          "text": "4.2. 低损耗光纤的突破与商业化#"
+        },
+        {
+          "id": "43-后续发展与技术演进",
+          "text": "4.3. 后续发展与技术演进#"
+        },
+        {
+          "id": "5-光纤技术的广泛应用领域",
+          "text": "5. 光纤技术的广泛应用领域#"
+        },
+        {
+          "id": "51-电信与数据通信信息社会的支柱",
+          "text": "5.1. 电信与数据通信：信息社会的支柱#"
+        },
+        {
+          "id": "52-医疗健康领域的创新应用",
+          "text": "5.2. 医疗健康领域的创新应用#"
+        },
+        {
+          "id": "53-工业与环境监测",
+          "text": "5.3. 工业与环境监测#"
+        },
+        {
+          "id": "54-新兴与前沿应用",
+          "text": "5.4. 新兴与前沿应用#"
+        },
+        {
+          "id": "6-光纤技术的综合评估优势与挑战",
+          "text": "6. 光纤技术的综合评估：优势与挑战#"
+        },
+        {
+          "id": "61-光纤的技术优势",
+          "text": "6.1. 光纤的技术优势#"
+        },
+        {
+          "id": "62-光纤面临的挑战与局限",
+          "text": "6.2. 光纤面临的挑战与局限#"
+        },
+        {
+          "id": "7-光纤技术与其他通信技术的比较分析",
+          "text": "7. 光纤技术与其他通信技术的比较分析#"
+        },
+        {
+          "id": "71-光纤-vs-传统铜缆-如双绞线同轴电缆",
+          "text": "7.1. 光纤 vs. 传统铜缆 (如双绞线、同轴电缆)#"
+        },
+        {
+          "id": "72-光纤-vs-无线通信-如wi-fi-5g-卫星通信",
+          "text": "7.2. 光纤 vs. 无线通信 (如Wi-Fi, 5G, 卫星通信)#"
+        },
+        {
+          "id": "8-全球光纤市场与产业链",
+          "text": "8. 全球光纤市场与产业链#"
+        },
+        {
+          "id": "81-市场规模增长与预测",
+          "text": "8.1. 市场规模、增长与预测#"
+        },
+        {
+          "id": "82-产业链分析",
+          "text": "8.2. 产业链分析#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/fan-xing-zhi-zhen-yu-tong-yong-xing/",
+      "headings": [
+        {
+          "id": "1泛型指针的定义",
+          "text": "1.泛型指针的定义#"
+        },
+        {
+          "id": "类型声明",
+          "text": "类型声明：#"
+        },
+        {
+          "id": "void--是一个无类型指针可以指向任意类型的数据的地址",
+          "text": "void * 是一个无类型指针，可以指向任意类型的数据的地址#"
+        },
+        {
+          "id": "eg",
+          "text": "eg.#"
+        },
+        {
+          "id": "2核心特点",
+          "text": "2.核心特点#"
+        },
+        {
+          "id": "1通用型",
+          "text": "(1)通用型#"
+        },
+        {
+          "id": "可以接受任何数据类型的地址",
+          "text": "可以接受任何数据类型的地址#"
+        },
+        {
+          "id": "2不能直接解引用",
+          "text": "(2)不能直接解引用#"
+        },
+        {
+          "id": "void-指针没有类型信息直接引用可能会导致编译错误",
+          "text": "void* 指针没有类型信息，直接引用可能会导致编译错误#"
+        },
+        {
+          "id": "3指针运算限制",
+          "text": "(3)指针运算限制#"
+        },
+        {
+          "id": "void-指针不能直接进行算术运算如-p因为编译器不知道步长",
+          "text": "void* 指针不能直接进行算术运算（如 p++），因为编译器不知道步长：#"
+        },
+        {
+          "id": "3-使用场景",
+          "text": "3. 使用场景#"
+        },
+        {
+          "id": "1-通用函数设计",
+          "text": "(1) 通用函数设计#"
+        },
+        {
+          "id": "示例实现一个遍历数组的通用函数如问题中的-foreach",
+          "text": "示例：实现一个遍历数组的通用函数（如问题中的 ForEach）：#"
+        },
+        {
+          "id": "2-内存操作函数",
+          "text": "(2) 内存操作函数#"
+        },
+        {
+          "id": "c-标准库中的-memcpy-和-memset-使用-void-实现通用内存操作",
+          "text": "C 标准库中的 memcpy 和 memset 使用 void* 实现通用内存操作：#"
+        },
+        {
+          "id": "3-动态数据结构",
+          "text": "(3) 动态数据结构#"
+        },
+        {
+          "id": "在链表树等数据结构中void-可存储任意类型的数据",
+          "text": "在链表、树等数据结构中，void* 可存储任意类型的数据：#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/gao-shu-bi-ji/",
+      "headings": []
+    },
+    {
+      "url": "/posts/gpio/",
+      "headings": []
+    },
+    {
+      "url": "/posts/huan-jing-pei-zhi/",
+      "headings": [
+        {
+          "id": "1目前使用的编译器",
+          "text": "1.目前使用的编译器#"
+        },
+        {
+          "id": "python",
+          "text": "Python#"
+        },
+        {
+          "id": "c语言",
+          "text": "C语言#"
+        },
+        {
+          "id": "2之前用的软件",
+          "text": "2.之前用的软件#"
+        },
+        {
+          "id": "3编译并测试代码",
+          "text": "3编译并测试代码#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/ji-ben-she-zhi/",
+      "headings": [
+        {
+          "id": "1开启时钟以及初始化gpio口",
+          "text": "1.开启时钟以及初始化GPIO口#"
+        },
+        {
+          "id": "开启时钟",
+          "text": "开启时钟#"
+        },
+        {
+          "id": "初始化gpio口",
+          "text": "初始化GPIO口#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/markdown/",
+      "headings": [
+        {
+          "id": "markdown基本语法",
+          "text": "Markdown基本语法#"
+        },
+        {
+          "id": "1markdown标题语法",
+          "text": "1.Markdown标题语法#"
+        },
+        {
+          "id": "可选语法",
+          "text": "可选语法#"
+        },
+        {
+          "id": "最佳实践",
+          "text": "最佳实践#"
+        },
+        {
+          "id": "2markdown段落",
+          "text": "2.Markdown段落#"
+        },
+        {
+          "id": "段落paragraph用法的最佳实践",
+          "text": "段落（Paragraph）用法的最佳实践#"
+        },
+        {
+          "id": "3markdown换行语法",
+          "text": "3.Markdown换行语法#"
+        },
+        {
+          "id": "换行line-break用法的最佳实践",
+          "text": "换行（Line Break）用法的最佳实践#"
+        },
+        {
+          "id": "4markdown强调语法",
+          "text": "4.Markdown强调语法#"
+        },
+        {
+          "id": "粗体bold",
+          "text": "粗体（Bold）#"
+        },
+        {
+          "id": "粗体bold用法最佳实践",
+          "text": "粗体（Bold）用法最佳实践#"
+        },
+        {
+          "id": "斜体italic",
+          "text": "斜体（Italic）#"
+        },
+        {
+          "id": "斜体italic用法的最佳实践",
+          "text": "斜体（Italic）用法的最佳实践#"
+        },
+        {
+          "id": "粗体bold和斜体italic",
+          "text": "粗体（Bold）和斜体（Italic）#"
+        },
+        {
+          "id": "粗体bold和斜体italic用法的最佳实践",
+          "text": "**粗体（Bold）**和*斜体（Italic）*用法的最佳实践#"
+        },
+        {
+          "id": "5markdown引用语法",
+          "text": "5.Markdown引用语法#"
+        },
+        {
+          "id": "有序列表",
+          "text": "有序列表#"
+        },
+        {
+          "id": "有序列表最佳实践",
+          "text": "有序列表最佳实践#"
+        },
+        {
+          "id": "多个段落的块引用",
+          "text": "多个段落的块引用#"
+        },
+        {
+          "id": "嵌套块引用",
+          "text": "嵌套块引用#"
+        },
+        {
+          "id": "带有其它元素的块引用",
+          "text": "带有其它元素的块引用#"
+        },
+        {
+          "id": "the-quarterly-results-look-great",
+          "text": "The quarterly results look great!#"
+        },
+        {
+          "id": "6markdown列表语法",
+          "text": "6.Markdown列表语法#"
+        },
+        {
+          "id": "有序列表-1",
+          "text": "有序列表#"
+        },
+        {
+          "id": "有序列表最佳实践-1",
+          "text": "有序列表最佳实践#"
+        },
+        {
+          "id": "无序列表",
+          "text": "无序列表#"
+        },
+        {
+          "id": "无序列表最佳实践",
+          "text": "无序列表最佳实践#"
+        },
+        {
+          "id": "在列表中嵌套其他元素",
+          "text": "在列表中嵌套其他元素#"
+        },
+        {
+          "id": "段落",
+          "text": "段落#"
+        },
+        {
+          "id": "引用块",
+          "text": "引用块#"
+        },
+        {
+          "id": "代码块",
+          "text": "代码块#"
+        },
+        {
+          "id": "图片",
+          "text": "图片#"
+        },
+        {
+          "id": "列表",
+          "text": "列表#"
+        },
+        {
+          "id": "7markdown代码语法",
+          "text": "7.Markdown代码语法#"
+        },
+        {
+          "id": "转义反引号",
+          "text": "转义反引号#"
+        },
+        {
+          "id": "代码块-1",
+          "text": "代码块#"
+        },
+        {
+          "id": "8markdown分隔线语法",
+          "text": "8.Markdown分隔线语法#"
+        },
+        {
+          "id": "分隔线horizontal-rule用法最佳实践",
+          "text": "分隔线（Horizontal Rule）用法最佳实践#"
+        },
+        {
+          "id": "9markdown链接语法",
+          "text": "9.Markdown链接语法#"
+        },
+        {
+          "id": "给链接增加-title",
+          "text": "给链接增加 Title#"
+        },
+        {
+          "id": "网址和email地址",
+          "text": "网址和Email地址#"
+        },
+        {
+          "id": "带格式化的链接",
+          "text": "带格式化的链接#"
+        },
+        {
+          "id": "引用类型链接",
+          "text": "引用类型链接#"
+        },
+        {
+          "id": "链接的第一部分格式",
+          "text": "链接的第一部分格式#"
+        },
+        {
+          "id": "链接的第二部分格式",
+          "text": "链接的第二部分格式#"
+        },
+        {
+          "id": "链接最佳实践",
+          "text": "链接最佳实践#"
+        },
+        {
+          "id": "10markdown图片语法",
+          "text": "10.Markdown图片语法#"
+        },
+        {
+          "id": "链接图片",
+          "text": "链接图片#"
+        },
+        {
+          "id": "11markdown转义字符语法",
+          "text": "11.Markdown转义字符语法#"
+        },
+        {
+          "id": "可做转义的字符",
+          "text": "可做转义的字符#"
+        },
+        {
+          "id": "特殊字符自动转义",
+          "text": "特殊字符自动转义#"
+        },
+        {
+          "id": "12markdown内嵌html标签",
+          "text": "12.Markdown内嵌HTML标签#"
+        },
+        {
+          "id": "行级內联标签",
+          "text": "行级內联标签#"
+        },
+        {
+          "id": "区块标签",
+          "text": "区块标签#"
+        },
+        {
+          "id": "html-用法最佳实践",
+          "text": "HTML 用法最佳实践#"
+        },
+        {
+          "id": "markdown扩展语法",
+          "text": "Markdown扩展语法#"
+        },
+        {
+          "id": "1markdown扩展语法入门",
+          "text": "1.Markdown扩展语法入门#"
+        },
+        {
+          "id": "2markdown扩展语法可用性",
+          "text": "2.Markdown扩展语法可用性#"
+        },
+        {
+          "id": "轻量标记语言",
+          "text": "轻量标记语言#"
+        },
+        {
+          "id": "markdown-处理器",
+          "text": "Markdown 处理器#"
+        },
+        {
+          "id": "3markdown表格",
+          "text": "3.Markdown表格#"
+        },
+        {
+          "id": "对齐",
+          "text": "对齐#"
+        },
+        {
+          "id": "格式化表格中的文字",
+          "text": "格式化表格中的文字#"
+        },
+        {
+          "id": "在表中转义管道字符",
+          "text": "在表中转义管道字符#"
+        },
+        {
+          "id": "4markdown围栏代码块",
+          "text": "4.Markdown围栏代码块#"
+        },
+        {
+          "id": "语法高亮",
+          "text": "语法高亮#"
+        },
+        {
+          "id": "5markdown脚注",
+          "text": "5.Markdown脚注#"
+        },
+        {
+          "id": "footnote-label",
+          "text": "Footnotes#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/mo-dian-bi-ji/",
+      "headings": []
+    },
+    {
+      "url": "/posts/shi-pin-bian-ma-da-zuo-ye/",
+      "headings": []
+    },
+    {
+      "url": "/posts/xun-huan-yu-pan-duan/",
+      "headings": [
+        {
+          "id": "题目一将三个整数从大到小输出",
+          "text": "题目一：将三个整数从大到小输出#"
+        },
+        {
+          "id": "程序如下",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目2判断100-200的素数并输出所有素数",
+          "text": "题目2：判断100-200的素数，并输出所有素数#"
+        },
+        {
+          "id": "程序如下-1",
+          "text": "程序如下：#"
+        },
+        {
+          "id": "题目3输入一个正整数将其分解质因数",
+          "text": "题目3：输入一个正整数，将其分解质因数#"
+        },
+        {
+          "id": "程序如下-2",
+          "text": "程序如下：#"
+        }
+      ]
+    },
+    {
+      "url": "/posts/yaml/",
+      "headings": []
+    }
+  ],
+  "pdfs": [
+    {
+      "url": "/pdfs/大学物理.pdf",
+      "size": 27119070,
+      "sha256": "bc3627214c12ae9672b01573e42ec23e5ec58e4e469e6faa367e9cde988ede1a"
+    },
+    {
+      "url": "/pdfs/模电.pdf",
+      "size": 13834043,
+      "sha256": "9d5cb5781edc5ff9fbc3d569ee584d98b8f926cedb8790acbd9b03299100d085"
+    },
+    {
+      "url": "/pdfs/电路原理.pdf",
+      "size": 8755676,
+      "sha256": "f9a2a8087dc975a153707a8630fed642bd48d47e151d6ed04dc2a60f4ac5e4ab"
+    },
+    {
+      "url": "/pdfs/高等数学.pdf",
+      "size": 32409509,
+      "sha256": "4ce5fdc3d9a2ff82541f75433d7d6a8487f35b438ae958c7c5e2220f7871d7fe"
+    }
+  ],
+  "legacyPages": [
+    {
+      "url": "/2/",
+      "postUrls": [
+        "/posts/ji-ben-she-zhi/",
+        "/posts/diao-yan-bao-gao/",
+        "/posts/c-yu-yan-shu-ju-lei-xing-bian-ti-mu/",
+        "/posts/c-yu-yan-shu-zuo-ye/",
+        "/posts/c-yu-yan-han-shu-zuo-ye/",
+        "/posts/fan-xing-zhi-zhen-yu-tong-yong-xing/",
+        "/posts/c-yu-yan-zhi-zhen-zuo-ye/",
+        "/posts/dian-ji-qu-dong/"
+      ]
+    },
+    {
+      "url": "/3/",
+      "postUrls": [
+        "/posts/yaml/",
+        "/posts/shi-pin-bian-ma-da-zuo-ye/",
+        "/posts/markdown/",
+        "/posts/xun-huan-yu-pan-duan/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "src/content/posts/blog.md",
+      "slug": "blog",
+      "title": "blog搭建",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/c-yu-yan-han-shu-zuo-ye.md",
+      "slug": "c-yu-yan-han-shu-zuo-ye",
+      "title": "C语言函数作业",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/c-yu-yan-shu-ju-lei-xing-bian-ti-mu.md",
+      "slug": "c-yu-yan-shu-ju-lei-xing-bian-ti-mu",
+      "title": "C语言数据类型编程题目",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/c-yu-yan-shu-zuo-ye.md",
+      "slug": "c-yu-yan-shu-zuo-ye",
+      "title": "C语言数组作业",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/c-yu-yan-zhi-zhen-zuo-ye.md",
+      "slug": "c-yu-yan-zhi-zhen-zuo-ye",
+      "title": "C语言指针作业",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/da-wu-bi-ji.md",
+      "slug": "da-wu-bi-ji",
+      "title": "大物笔记",
+      "published": "2025-05-31",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/da-ying-ke-wen.md",
+      "slug": "da-ying-ke-wen",
+      "title": "大英课文",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/dian-ji-qu-dong.md",
+      "slug": "dian-ji-qu-dong",
+      "title": "电机驱动",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/dian-lu-bi-ji.md",
+      "slug": "dian-lu-bi-ji",
+      "title": "电路笔记",
+      "published": "2025-05-31",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/diao-yan-bao-gao.md",
+      "slug": "diao-yan-bao-gao",
+      "title": "调研报告",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/fan-xing-zhi-zhen-yu-tong-yong-xing.md",
+      "slug": "fan-xing-zhi-zhen-yu-tong-yong-xing",
+      "title": "泛型指针与通用性",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/gao-shu-bi-ji.md",
+      "slug": "gao-shu-bi-ji",
+      "title": "高数笔记",
+      "published": "2025-05-31",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/gpio.md",
+      "slug": "gpio",
+      "title": "GPIO",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/huan-jing-pei-zhi.md",
+      "slug": "huan-jing-pei-zhi",
+      "title": "环境配置",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/ji-ben-she-zhi.md",
+      "slug": "ji-ben-she-zhi",
+      "title": "基本设置",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/markdown.md",
+      "slug": "markdown",
+      "title": "Markdown学习",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/mo-dian-bi-ji.md",
+      "slug": "mo-dian-bi-ji",
+      "title": "模电笔记",
+      "published": "2025-05-31",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/shi-pin-bian-ma-da-zuo-ye.md",
+      "slug": "shi-pin-bian-ma-da-zuo-ye",
+      "title": "视频编码大作业",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/xun-huan-yu-pan-duan.md",
+      "slug": "xun-huan-yu-pan-duan",
+      "title": "循环与判断",
+      "published": "2025-01-01",
+      "draft": false
+    },
+    {
+      "file": "src/content/posts/yaml.md",
+      "slug": "yaml",
+      "title": "YAML标签格式",
+      "published": "2025-01-01",
+      "draft": false
+    }
+  ]
+}

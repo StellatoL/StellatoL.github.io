@@ -1,40 +1,36 @@
 ---
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "@utils/content-utils";
-import { getPostUrlBySlug } from "@utils/url-utils";
+import NoteItem from "@components/NoteItem.astro";
+import Layout from "@layouts/Layout.astro";
+import { getKnowledge, statusLabels } from "@utils/content-utils";
 
-const posts = (await getSortedPostsList()).filter(
-	(post) => post.data.category === "笔记",
-);
+const { posts, topics } = await getKnowledge();
+const kinds = [
+	{ value: "note", label: "学习笔记" },
+	{ value: "resource", label: "课程导读" },
+];
 ---
-
-<MainGridLayout title="学习笔记" description="Stellato 的课程笔记与学习地图">
-	<section class="card-base px-8 py-7">
-		<div class="mb-6">
-			<h1 class="text-3xl font-bold text-90 mb-3">学习笔记</h1>
-			<p class="text-75 leading-7">
-				这里整理数学、物理、电路和模电等课程笔记。长文仍在文章系统中维护，这一页作为更快进入笔记内容的索引。
-			</p>
-		</div>
-
-		<div class="grid gap-3">
-			{posts.map((post) => (
-				<a
-					href={getPostUrlBySlug(post.slug)}
-					class="btn-plain !h-auto !block rounded-xl px-5 py-4"
-					aria-label={`打开笔记：${post.data.title}`}
-				>
-					<div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-						<div>
-							<h2 class="text-xl font-bold text-90">{post.data.title}</h2>
-							<p class="text-50 text-sm mt-1">{post.data.description}</p>
-						</div>
-						<div class="text-sm text-50">
-							{post.data.published.toLocaleDateString("zh-CN")}
-						</div>
-					</div>
-				</a>
-			))}
-		</div>
-	</section>
-</MainGridLayout>
+<Layout title="全部笔记" description="按专题、整理状态和内容类型查找课程笔记与技术记录。" section="知识库">
+  <header class="page-header"><h1>全部笔记<span class="muted"> / {posts.length}</span></h1><p>按专题、整理状态和内容类型查找笔记。可同时选择多个条件。</p></header>
+  <section data-filter-list="notes" aria-label="笔记列表与筛选">
+    <form class="filters panel" data-filter-form action="/notes/" method="get">
+      <fieldset class="filter-group" disabled><legend>专题</legend><div class="filter-options">{topics.map(topic => <label class="filter-chip"><input type="checkbox" name="topic" value={topic.slug}/><span>{topic.title}</span></label>)}</div></fieldset>
+      <fieldset class="filter-group" disabled><legend>状态</legend><div class="filter-options">{Object.entries(statusLabels).map(([value,label]) => <label class="filter-chip"><input type="checkbox" name="status" value={value}/><span>{label}</span></label>)}</div></fieldset>
+      <fieldset class="filter-group" disabled><legend>类型</legend><div class="filter-options">{kinds.map(kind => <label class="filter-chip"><input type="checkbox" name="kind" value={kind.value}/><span>{kind.label}</span></label>)}</div></fieldset>
+      <noscript><p class="small muted">当前显示全部笔记，可使用浏览器页面查找定位内容。</p></noscript>
+    </form>
+    <div class="section-heading"><div><h2>笔记索引</h2><p class="small muted" data-filter-summary>显示全部笔记</p></div><div class="filter-results"><span class="small muted" data-result-count aria-live="polite">{posts.length} / {posts.length} 篇</span><button type="button" class="text-link small" data-clear-filters hidden>清除筛选</button></div></div>
+    <div class="notes-list panel">{posts.map(post => <div data-list-item data-topics={JSON.stringify(post.data.topics)} data-status={post.data.status} data-kind={post.data.kind} data-category={post.data.category || ""} data-tags={JSON.stringify(post.data.tags)}><NoteItem post={post}/></div>)}</div>
+    <div class="empty-state panel" data-empty-state hidden><h2>没有符合条件的笔记</h2><p>试着减少筛选条件，或清除筛选查看全部内容。</p></div>
+  </section>
+</Layout>
+<script>
+  import { mountListFilters } from "@utils/list-filters";
+  const root = document.querySelector<HTMLElement>('[data-filter-list="notes"]');
+  if (root) mountListFilters(root, ["topic", "status", "kind"]);
+</script>
+<style>
+  .page-header h1 span {font-size:.5em;font-weight:400;vertical-align:middle}
+  .filter-results {display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .section-heading p {margin:.4rem 0 0}
+  [hidden] {display:none!important}
+</style>

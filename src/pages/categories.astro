@@ -1,30 +1,12 @@
 ---
-import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Layout from "@layouts/Layout.astro";
 import { getCategoryList } from "@utils/content-utils";
 
 const categories = await getCategoryList();
 ---
-
-<MainGridLayout title="分类" description="按分类浏览文章">
-	<section class="card-base px-8 py-7">
-		<div class="mb-6">
-			<h1 class="text-3xl font-bold text-90 mb-3">分类</h1>
-			<p class="text-75 leading-7">按主题查看文章集合。</p>
-		</div>
-
-		<div class="grid gap-3 sm:grid-cols-2">
-			{categories.map((category) => (
-				<a
-					href={category.url}
-					class="btn-plain !h-auto !block rounded-xl px-5 py-4"
-					aria-label={`查看分类：${category.name}`}
-				>
-					<div class="flex items-center justify-between gap-4">
-						<span class="font-bold text-90">{category.name}</span>
-						<span class="text-sm text-50">{category.count} 篇</span>
-					</div>
-				</a>
-			))}
-		</div>
-	</section>
-</MainGridLayout>
+<Layout title="分类索引" description="通过旧分类查找公开笔记，或转入新的学习专题。" section="知识库">
+  <header class="page-header"><h1>分类索引</h1><p>保留早期笔记的分类入口。想按学习顺序阅读，可以前往六个专题。</p></header>
+  <section class="panel index-panel" aria-labelledby="category-heading"><div class="section-heading"><h2 id="category-heading">全部分类</h2><span class="small muted">{categories.length} 个</span></div><ul class="category-list">{categories.map(category => <li><a href={category.url}><span>{category.name}</span><span class="stat-pill">{category.count} 篇</span></a></li>)}</ul></section>
+  <p><a class="text-link" href="/topics/">按学习专题浏览 →</a></p>
+</Layout>
+<style>.index-panel {padding:0}.category-list {list-style:none;margin:0;padding:0}.category-list a {display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--border)}.category-list li:last-child a {border-bottom:0}</style>

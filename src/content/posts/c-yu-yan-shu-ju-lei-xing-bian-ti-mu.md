@@ -1,10 +1,10 @@
 ---
 title: "C语言数据类型编程题目"
 published: 2025-01-01
-description: "int mainvoid"
+description: "围绕输入类型判断、身高换算与棋盘麦粒问题整理 C语言入门练习，保留程序及当时的思考。适合了解输入输出和数值类型；代码尚未统一编译复测，类型判断与边界处理仍需核对。"
 tags:
   - "基础语法"
-  - "C"
+  - "C语言"
 category: "C语言"
 categoryPath:
   - "RM_PRIME"
@@ -12,7 +12,17 @@ categoryPath:
   - "作业文件"
   - "C语言"
 draft: false
+slug: c-yu-yan-shu-ju-lei-xing-bian-ti-mu
+updated: 2026-09-29
+topics: [c-programming]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: false
 ---
+
+以下练习保留当时的程序与思考，重点是输入输出和数值类型。输入类型识别、单位表达与边界条件仍有待复核，代码尚未统一编译复测。
 
 ---
 # 题目一：输出对应的数据类型<br>
@@ -94,3 +104,7 @@ int main(void)
 }
 ```
 算法效率最高的估计就是循环了，递归写法稍微简单一点但是空间复杂度会很大
+
+## 继续阅读
+
+[返回C语言专题](/topics/c-programming/) · [上一篇](/posts/huan-jing-pei-zhi/) · [下一篇](/posts/xun-huan-yu-pan-duan/)

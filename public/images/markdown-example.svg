@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-labelledby="title desc">
+  <title id="title">Markdown 图片示例：群山与星空</title>
+  <desc id="desc">蓝色天空下的三座抽象山峰与一颗星星。</desc>
+  <rect width="640" height="240" rx="16" fill="#eef3fb"/>
+  <path d="M0 240 150 80 300 240Z" fill="#b3c7e4"/>
+  <path d="M150 240 340 48 520 240Z" fill="#7194c4"/>
+  <path d="M370 240 530 100 640 210V240Z" fill="#3d669f"/>
+  <path d="m515 28 5 13 14 1-11 9 3 14-11-8-12 8 4-14-11-9 14-1Z" fill="#dbac4d"/>
+</svg>

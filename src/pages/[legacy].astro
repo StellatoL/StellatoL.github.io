@@ -1,0 +1,27 @@
+---
+import NoteItem from "@components/NoteItem.astro";
+import Layout from "@layouts/Layout.astro";
+import { getKnowledge } from "@utils/content-utils";
+import baseline from "../../docs/migration/site-baseline.json";
+export function getStaticPaths() {
+	return baseline.legacyPages
+		.filter((page) => ["/2/", "/3/"].includes(page.url))
+		.map((page) => ({
+			params: { legacy: page.url.replaceAll("/", "") },
+			props: { page },
+		}));
+}
+interface Props {
+	page: { url: string; postUrls: string[] };
+}
+const { page } = Astro.props;
+const knowledge = await getKnowledge();
+const posts = page.postUrls.flatMap((url) => {
+	const post = knowledge.posts.find((post) => `/posts/${post.slug}/` === url);
+	return post ? [post] : [];
+});
+---
+<Layout title={`历史分页 ${Astro.params.legacy}`} description="保留旧分页中仍公开的文章入口。" section="知识库" canonical="/archive/" noindex>
+  <header class="page-header"><span class="eyebrow">FROM THE ARCHIVE</span><h1>历史分页 {Astro.params.legacy}</h1><p>这里保留旧链接对应的文章顺序。更多笔记可从时间归档或学习专题继续查找。</p></header>
+  <section aria-labelledby="legacy-list-heading"><div class="section-heading"><h2 id="legacy-list-heading">原分页文章</h2><a class="text-link" href="/archive/">查看完整归档 →</a></div>{posts.length ? <div class="notes-list panel">{posts.map(post => <NoteItem post={post}/>)}</div> : <div class="empty-state panel"><p>此分页暂时没有公开文章。</p><a href="/archive/" class="text-link">前往时间归档 →</a></div>}</section>
+</Layout>

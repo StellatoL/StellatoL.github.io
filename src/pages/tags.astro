@@ -1,29 +1,12 @@
 ---
-import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Layout from "@layouts/Layout.astro";
 import { getTagList } from "@utils/content-utils";
-import { getTagUrl } from "@utils/url-utils";
 
 const tags = await getTagList();
 ---
-
-<MainGridLayout title="标签" description="按标签浏览文章">
-	<section class="card-base px-8 py-7">
-		<div class="mb-6">
-			<h1 class="text-3xl font-bold text-90 mb-3">标签</h1>
-			<p class="text-75 leading-7">用标签快速定位同类笔记与文章。</p>
-		</div>
-
-		<div class="flex flex-wrap gap-2">
-			{tags.map((tag) => (
-				<a
-					href={getTagUrl(tag.name)}
-					class="btn-regular h-9 rounded-lg px-3 text-sm"
-					aria-label={`查看标签：${tag.name}`}
-				>
-					#{tag.name}
-					<span class="ml-2 text-50">{tag.count}</span>
-				</a>
-			))}
-		</div>
-	</section>
-</MainGridLayout>
+<Layout title="标签索引" description="通过标签查找课程、工具与代码主题相关的公开笔记。" section="知识库">
+  <header class="page-header"><h1>标签索引</h1><p>标签提供另一条阅读线索。选一个正在关心的概念，看看它出现在哪些笔记里。</p></header>
+  <section class="panel index-panel" aria-labelledby="tag-heading"><div class="section-heading"><h2 id="tag-heading">全部标签</h2><span class="small muted">{tags.length} 个</span></div><div class="tag-cloud">{tags.map(tag => <a class="filter-chip" href={`/archive/?tag=${encodeURIComponent(tag.name)}`}><span>#{tag.name}</span><span class="small muted">{tag.count}</span></a>)}</div></section>
+  <p><a class="text-link" href="/archive/">查看时间归档 →</a></p>
+</Layout>
+<style>.index-panel {padding:0}.tag-cloud {display:flex;flex-wrap:wrap;gap:.7rem}.tag-cloud a {display:inline-flex;align-items:center;gap:.8rem;text-decoration:none}</style>

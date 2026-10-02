@@ -1,0 +1,52 @@
+[
+	{
+		"slug": "math-physics",
+		"title": "数理基础",
+		"description": "从高等数学与大学物理的课程资料出发，建立阅读电路、信号与控制内容所需的基础。",
+		"prerequisites": "高中数学与物理基础；使用课程教材核对符号、定义与例题。",
+		"learningPath": ["gao-shu-bi-ji", "da-wu-bi-ji"]
+	},
+	{
+		"slug": "circuits",
+		"title": "电路与电子",
+		"description": "集中查看电路原理和模拟电子课程资料，并沿着课程顺序整理后续笔记。",
+		"prerequisites": "先熟悉基础代数、微积分和电学概念。",
+		"learningPath": ["dian-lu-bi-ji", "mo-dian-bi-ji"]
+	},
+	{
+		"slug": "c-programming",
+		"title": "C语言",
+		"description": "从开发环境、数据类型和流程控制开始，逐步阅读数组、函数、指针与通用接口练习。",
+		"prerequisites": "能在本地使用编辑器和终端；练习前确认 C 编译器可用。",
+		"learningPath": [
+			"huan-jing-pei-zhi",
+			"c-yu-yan-shu-ju-lei-xing-bian-ti-mu",
+			"xun-huan-yu-pan-duan",
+			"c-yu-yan-shu-zuo-ye",
+			"c-yu-yan-han-shu-zuo-ye",
+			"c-yu-yan-zhi-zhen-zuo-ye",
+			"fan-xing-zhi-zhen-yu-tong-yong-xing"
+		]
+	},
+	{
+		"slug": "embedded",
+		"title": "STM32 与嵌入式",
+		"description": "围绕 STM32 的 GPIO、基础设置与电机控制整理学习记录，区分待补笔记和待验证设计。",
+		"prerequisites": "C语言基础、指针与结构体概念，以及基本电路知识。",
+		"learningPath": ["gpio", "ji-ben-she-zhi", "dian-ji-qu-dong"]
+	},
+	{
+		"slug": "signals-communications",
+		"title": "信号与通信",
+		"description": "阅读光纤通信资料调研与视频编码课程作业，关注原理、算法流程和证据边界。",
+		"prerequisites": "大学物理与基础数学；视频编码部分还需要 MATLAB 和图像处理基础。",
+		"learningPath": ["diao-yan-bao-gao", "shi-pin-bian-ma-da-zuo-ye"]
+	},
+	{
+		"slug": "tools-general",
+		"title": "工具与通识",
+		"description": "归集 Markdown、YAML、博客搭建与英语阅读材料，作为学习和整理笔记的辅助入口。",
+		"prerequisites": "无统一先修要求，可按当前任务选读；搭建博客前建议先阅读 Markdown。",
+		"learningPath": ["markdown", "yaml", "blog", "da-ying-ke-wen"]
+	}
+]

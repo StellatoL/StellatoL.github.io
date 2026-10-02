@@ -1,14 +1,24 @@
 ---
 title: "Markdown学习"
 published: 2025-01-01
-description: "要创建标题，请在单词或短语前面添加井号 。 的数量代表了标题的级别。"
+description: "汇集 Markdown 的标题、段落、列表、链接、代码和扩展语法示例，便于写笔记时按需查阅。不同渲染器对扩展语法的支持存在差异；本文保留教程结构，实际发布效果仍应以站点预览为准。"
 tags:
   - "markdown"
 category: "杂物"
 categoryPath:
   - "杂物"
 draft: false
+slug: markdown
+updated: 2026-10-02
+topics: [tools-general]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: true
 ---
+
+这份语法笔记保留基础与扩展语法的教程结构，适合按需查阅。HTML 标签示例按代码展示；不同渲染器对扩展语法支持不同，写作时请结合本站预览确认效果。
 
 # Markdown基本语法
 
@@ -481,7 +491,9 @@ See the section on [`code`](https://markdown.com.cn/extended-syntax/fenced-code
 
 渲染效果如下：
 
-![这是图片](https://markdown.com.cn/assets/img/philly-magic-garden.9c0b4415.jpg "Magic Gardens")
+以下使用本站的简化示意图演示图片显示：
+
+![蓝色群山与星空示意图](/images/markdown-example.svg "Markdown 图片示例")
 
 ### 链接图片
 
@@ -493,7 +505,7 @@ See the section on [`code`](https://markdown.com.cn/extended-syntax/fenced-code
 
 渲染效果如下：
 
-[![沙漠中的岩石图片](https://markdown.com.cn/assets/img/shiprock.c3b9a023.jpg "Shiprock")](https://markdown.com.cn/)<br>
+[![点击群山示意图访问 Markdown 教程](/images/markdown-example.svg "带链接的图片示例")](https://markdown.com.cn/)<br>
 ## 11.Markdown转义字符语法<br>
 要显示原本用于格式化 Markdown 文档的字符，请在字符前面添加反斜杠字符 \ 。
 
@@ -777,3 +789,7 @@ Indent paragraphs to include them in the footnote.
 
 Add as many paragraphs as you like.
 ```
+
+## 继续阅读
+
+[返回工具与通识专题](/topics/tools-general/) · [下一篇](/posts/yaml/)

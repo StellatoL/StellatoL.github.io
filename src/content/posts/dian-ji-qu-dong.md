@@ -1,7 +1,7 @@
 ---
 title: "电机驱动"
 published: 2025-01-01
-description: "STM32F103C8T6是一款基于ARM Cortex-M3内核的32位微控制器，由意法半导体（STMicroelectronics）生产。其核心特性包括高达72 MHz的工作频率、64KB的Flash程序存储器和20KB的SRAM 1。这些特性使其成为各种嵌入式控制应用的理想"
+description: "围绕 STM32F103C8T6 机器人小车梳理电机驱动、PWM、编码器反馈与 PID 控制设计，保留原始资料和示例。当前属于设计学习稿，未附可复现的实测数据，硬件接线与控制参数需按实际设备核对。"
 tags:
   - "STM32"
   - "人人卓越"
@@ -9,7 +9,17 @@ category: "杂物"
 categoryPath:
   - "杂物"
 draft: false
+slug: dian-ji-qu-dong
+updated: 2026-09-29
+topics: [embedded]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: true
 ---
+
+这是一份 STM32 小车电机控制的设计学习稿，围绕驱动、PWM、编码器与 PID 展开。原文示例和资料保留，但尚未附接线照片、完整工程或可复现测试数据；器件额定值与参数需按实际硬件核对。
 
 # 基于STM32F103C8T6的机器人小车电机驱动与PID控制设计
 
@@ -798,3 +808,7 @@ Ziegler-Nichols方法是一种启发式的PID参数整定方法，适用于手�
 - **SLAM（即时定位与地图构建）：** 对于更高级的自主导航，可以探索SLAM算法的实现（这通常需要更强大的处理器和更复杂的传感器）。
 
 通过本项目所学习到的微控制器编程、传感器集成和控制理论知识，具有高度的可迁移性，能够为开发者在机器人技术及相关嵌入式系统领域的深入探索提供有力支持。
+
+## 继续阅读
+
+[返回嵌入式与控制专题](/topics/embedded/) · [上一篇](/posts/ji-ben-she-zhi/)

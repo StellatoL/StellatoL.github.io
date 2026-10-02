@@ -1,18 +1,28 @@
 ---
 title: "泛型指针与通用性"
 published: 2025-01-01
-description: "int a = 10;"
+description: "围绕 void 指针整理类型转换、解引用限制、字节步进与通用函数设计，并给出遍历、内存操作和数据结构示例。建议先阅读指针练习；代码用于解释思路，尚未完成统一编译与边界验证。"
 tags:
   - "指针"
-  - "C"
-category: "C"
+  - "C语言"
+category: "C语言"
 categoryPath:
   - "RM_PRIME"
   - "RM算法"
   - "学习记录"
-  - "C"
+  - "C语言"
 draft: false
+slug: fan-xing-zhi-zhen-yu-tong-yong-xing
+updated: 2026-09-29
+topics: [c-programming]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: false
 ---
+
+本文衔接指针练习，记录 `void *` 的常见用法和限制。示例用于理解接口设计，尚未统一编译复测；对象的真实类型、长度和生命周期仍需由调用方保证。
 
 # 1.泛型指针的定义
 ## 类型声明：
@@ -93,3 +103,7 @@ struct Node{
 };
 ```
 ---
+
+## 继续阅读
+
+[返回C语言专题](/topics/c-programming/) · [上一篇](/posts/c-yu-yan-zhi-zhen-zuo-ye/)

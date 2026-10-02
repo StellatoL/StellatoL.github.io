@@ -1,10 +1,10 @@
 ---
 title: "C语言指针作业"
 published: 2025-01-01
-description: "int main"
+description: "通过字符串遍历、通用遍历、内存复制和交换等题目整理 C语言指针用法，衔接函数与泛型指针笔记。已修正代码中的弯引号字符，全部示例的编译、内存安全与边界情况仍待逐题验证。"
 tags:
   - "基础语法"
-  - "C"
+  - "C语言"
 category: "C语言"
 categoryPath:
   - "RM_PRIME"
@@ -12,7 +12,17 @@ categoryPath:
   - "作业文件"
   - "C语言"
 draft: false
+slug: c-yu-yan-zhi-zhen-zuo-ye
+updated: 2026-09-29
+topics: [c-programming]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: true
 ---
+
+以下题目从指针遍历逐步走向通用内存操作。本次修正代码中的弯引号，未对全部示例完成编译、运行和内存边界验证；保留的题解判断也需要结合测试重新核对。
 
 ---
 # 题目一：输出Hello
@@ -24,7 +34,7 @@ int main()
 {
 	char s[] = "Hello";
 	char * p;
-	for(p=s;*p!=‘\0’;p++)
+	for(p=s;*p!='\0';p++)
 	{
 		printf("%c", *p);
 	}
@@ -346,3 +356,7 @@ int main()
 }
 ```
 ---
+
+## 继续阅读
+
+[返回C语言专题](/topics/c-programming/) · [上一篇](/posts/c-yu-yan-han-shu-zuo-ye/) · [下一篇](/posts/fan-xing-zhi-zhen-yu-tong-yong-xing/)

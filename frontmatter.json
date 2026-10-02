@@ -12,10 +12,10 @@
   "frontMatter.taxonomy.contentTypes": [
     {
       "name": "default",
-      "pageBundle": true,
-      "previewPath": "'blog'",
+      "pageBundle": false,
+      "previewPath": "'posts/' + slug + '/'",
       "filePrefix": null,
-      "clearEmpty": true,
+      "clearEmpty": false,
       "fields": [
         {
           "title": "title",
@@ -29,11 +29,62 @@
           "type": "string"
         },
         {
+          "title": "slug（固定网址，发布后保留）",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "title": "publish（明确公开）",
+          "name": "publish",
+          "type": "boolean",
+          "default": false
+        },
+        {
           "title": "published",
           "name": "published",
           "type": "datetime",
           "default": "{{now}}",
           "isPublishDate": true
+        },
+        {
+          "title": "updated",
+          "name": "updated",
+          "type": "datetime"
+        },
+        {
+          "title": "topics（使用 src/data/topics.json 中的 slug）",
+          "name": "topics",
+          "type": "list"
+        },
+        {
+          "title": "status",
+          "name": "status",
+          "type": "choice",
+          "choices": ["inbox", "growing", "reviewed"],
+          "default": "inbox"
+        },
+        {
+          "title": "kind",
+          "name": "kind",
+          "type": "choice",
+          "choices": ["note", "resource"],
+          "default": "note"
+        },
+        {
+          "title": "aliases",
+          "name": "aliases",
+          "type": "list"
+        },
+        {
+          "title": "resources（资源清单中的 ID）",
+          "name": "resources",
+          "type": "list"
+        },
+        {
+          "title": "featured",
+          "name": "featured",
+          "type": "boolean",
+          "default": false
         },
         {
           "title": "preview",
@@ -54,12 +105,14 @@
         {
           "title": "draft",
           "name": "draft",
-          "type": "boolean"
+          "type": "boolean",
+          "default": true
         },
         {
-          "title": "language",
-          "name": "language",
-          "type": "string"
+          "title": "lang",
+          "name": "lang",
+          "type": "string",
+          "default": "zh_CN"
         }
       ]
     }

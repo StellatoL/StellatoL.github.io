@@ -1,0 +1,34 @@
+[
+	{
+		"id": "calculus",
+		"title": "高等数学",
+		"description": "高等数学课程资料，方便课堂学习与复习时查阅。配套导读提供阅读建议，并连接大学物理的学习入口。",
+		"path": "/pdfs/高等数学.pdf",
+		"noteSlug": "gao-shu-bi-ji",
+		"publish": true
+	},
+	{
+		"id": "physics",
+		"title": "大学物理",
+		"description": "大学物理课程资料，可结合课程进度阅读。配套导读连接数学基础，便于记录公式条件与学习疑问。",
+		"path": "/pdfs/大学物理.pdf",
+		"noteSlug": "da-wu-bi-ji",
+		"publish": true
+	},
+	{
+		"id": "circuits",
+		"title": "电路原理",
+		"description": "电路原理课程资料，供学习与复习时按需查阅。配套导读衔接数学物理基础与模拟电子的后续学习。",
+		"path": "/pdfs/电路原理.pdf",
+		"noteSlug": "dian-lu-bi-ji",
+		"publish": true
+	},
+	{
+		"id": "analog",
+		"title": "模拟电子技术",
+		"description": "模拟电子课程资料，适合在电路原理基础上按课程进度选读。配套导读帮助回到基础笔记继续整理问题。",
+		"path": "/pdfs/模电.pdf",
+		"noteSlug": "mo-dian-bi-ji",
+		"publish": true
+	}
+]

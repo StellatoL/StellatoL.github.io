@@ -1,10 +1,10 @@
 ---
 title: "循环与判断"
 published: 2025-01-01
-description: "int mainvoid"
+description: "通过整数排序、素数判断和质因数分解练习 C语言的条件分支与循环结构，保留各题程序和分析。适合在数据类型之后阅读；示例尚未统一复测，使用前应补充边界输入和异常输入检查。"
 tags:
   - "基础语法"
-  - "C"
+  - "C语言"
 category: "C语言"
 categoryPath:
   - "RM_PRIME"
@@ -12,7 +12,17 @@ categoryPath:
   - "作业文件"
   - "C语言"
 draft: false
+slug: xun-huan-yu-pan-duan
+updated: 2026-09-29
+topics: [c-programming]
+status: growing
+kind: note
+aliases: []
+resources: []
+featured: false
 ---
+
+以下三个练习用于回顾条件分支与循环。原始代码保留供比较，尚未统一编译复测；阅读时可自行列出相等值、最小输入与无效输入的测试用例。
 
 ---
 # 题目一：将三个整数从大到小输出<br>
@@ -137,3 +147,7 @@ int isprime(int n)
 对上一题说的这题实现了：）
 
 Date: 24.12.1
+
+## 继续阅读
+
+[返回C语言专题](/topics/c-programming/) · [上一篇](/posts/c-yu-yan-shu-ju-lei-xing-bian-ti-mu/) · [下一篇](/posts/c-yu-yan-shu-zuo-ye/)

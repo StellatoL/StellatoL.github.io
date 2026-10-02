@@ -1,25 +1,13 @@
 ---
-
 import { getEntry, render } from "astro:content";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-import MainGridLayout from "../layouts/MainGridLayout.astro";
+import Layout from "@layouts/Layout.astro";
 
-const aboutPost = await getEntry("spec", "about");
-
-if (!aboutPost) {
-	throw new Error("About page content not found");
-}
-
-const { Content } = await render(aboutPost);
+const about = await getEntry("spec", "about");
+if (!about) throw new Error("Missing about page content");
+const { Content } = await render(about);
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
-</MainGridLayout>
+<Layout title="关于本站" description="关于 Stellato、本站的阅读方式与笔记整理状态。" section="关于本站">
+  <header class="page-header"><h1>关于本站</h1><p>这里是 Stellato 的学习工作台，也是一个持续整理的个人知识空间。</p></header>
+  <article class="about-content article-body"><Content/></article>
+</Layout>
+<style>.about-content {padding:0;line-height:1.8;max-width:700px}.about-content :global(h2) {font-size:1.3rem;margin:2rem 0 .8rem}.about-content :global(h2:first-child) {margin-top:0}.about-content :global(p) {margin:.75rem 0 1rem}.about-content :global(ul) {padding-left:1.3rem}.about-content :global(li) {margin:.5rem 0}.about-content :global(a) {color:var(--accent);text-decoration:underline;text-underline-offset:3px}.about-content :global(code) {overflow-wrap:anywhere;font-size:.88em}</style>

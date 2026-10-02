@@ -1,0 +1,11 @@
+﻿---
+import type { KnowledgeTopic } from "../utils/content-utils";
+import Icon from "./Icon.astro";
+interface Props { topic: KnowledgeTopic; index: number; compact?: boolean; }
+const { topic, index, compact = false } = Astro.props;
+const icons = ["math", "circuit", "code", "chip", "wave", "pen"];
+---
+<a class:list={['topic-card',{compact}]} href={`/topics/${topic.slug}/`}>
+  <div class="topic-card-top"><span class="topic-icon"><Icon name={icons[index % icons.length]} size={18}/></span><h3>{topic.title}</h3><span class="topic-count">{topic.posts.length}<span class="sr-only"> 篇笔记</span></span></div>
+  {!compact && <><p>{topic.description}</p><div class="topic-card-bottom"><span>查看学习路径</span><Icon name="arrow" size={16}/></div></>}
+</a>

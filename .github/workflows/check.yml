@@ -1,0 +1,52 @@
+name: Check site
+
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.14.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Validate content and behavior
+        run: |
+          pnpm content:check
+          pnpm test
+          pnpm check
+          pnpm type-check
+          pnpm lint
+      - name: Build static site and search index
+        run: pnpm build
+      - name: Check generated pages and browser behavior
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          pnpm test:site
+          pnpm test:browser
+      - name: Keep browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-audit
+          path: .tmp/audit/
+          if-no-files-found: ignore
+      - name: Upload verified site
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-site
+          path: dist/
+          retention-days: 3

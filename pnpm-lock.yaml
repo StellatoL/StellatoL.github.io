@@ -53,9 +53,6 @@ importers:
       '@iconify/svelte':
         specifier: ^4.2.0
         version: 4.2.0(svelte@5.39.8)
-      '@swup/astro':
-        specifier: ^1.7.0
-        version: 1.7.0(@types/babel__core@7.20.5)
       '@tailwindcss/typography':
         specifier: ^0.5.19
         version: 0.5.19(tailwindcss@3.4.19(yaml@2.8.2))
@@ -68,6 +65,9 @@ importers:
       astro-icon:
         specifier: ^1.1.5
         version: 1.1.5
+      github-slugger:
+        specifier: 2.0.0
+        version: 2.0.0
       hastscript:
         specifier: ^9.0.1
         version: 9.0.1
@@ -80,12 +80,12 @@ importers:
       mdast-util-to-string:
         specifier: ^4.0.0
         version: 4.0.0
-      overlayscrollbars:
-        specifier: ^2.12.0
-        version: 2.12.0
       pagefind:
         specifier: ^1.4.0
         version: 1.4.0
+      parse5:
+        specifier: 7.3.0
+        version: 7.3.0
       photoswipe:
         specifier: ^5.4.4
         version: 5.4.4
@@ -110,15 +110,24 @@ importers:
       remark-directive-rehype:
         specifier: ^0.4.2
         version: 0.4.2
+      remark-gfm:
+        specifier: 4.0.1
+        version: 4.0.1
       remark-github-admonitions-to-directives:
         specifier: ^1.0.5
         version: 1.0.5
       remark-math:
         specifier: ^6.0.0
         version: 6.0.0
+      remark-parse:
+        specifier: 11.0.0
+        version: 11.0.0
       remark-sectionize:
         specifier: ^2.1.0
         version: 2.1.0
+      remark-stringify:
+        specifier: 11.0.0
+        version: 11.0.0
       sanitize-html:
         specifier: ^2.17.0
         version: 2.17.0
@@ -137,9 +146,15 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+      unified:
+        specifier: 11.0.5
+        version: 11.0.5
       unist-util-visit:
         specifier: ^5.0.0
         version: 5.0.0
+      yaml:
+        specifier: 2.8.2
+        version: 2.8.2
     devDependencies:
       '@astrojs/ts-plugin':
         specifier: ^1.10.6
