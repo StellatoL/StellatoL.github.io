@@ -3,11 +3,13 @@
 	--bg-base: #f8f9fa;
 	--bg-surface: #fff;
 	--bg-subtle: #f1f3f5;
-	--backdrop-wash: rgb(248 249 250 / 24%);
-	--glass-content: rgb(248 249 250 / 82%);
-	--glass-chrome: rgb(248 249 250 / 86%);
-	--glass-surface: rgb(255 255 255 / 62%);
-	--glass-edge: rgb(255 255 255 / 55%);
+	--backdrop-wash: rgb(255 255 255 / 22%);
+	--glass-content: rgb(255 255 255 / 88%);
+	--glass-content-mobile: rgb(255 255 255 / 95%);
+	--glass-chrome: rgb(255 255 255 / 88%);
+	--glass-surface: rgb(255 255 255 / 78%);
+	--glass-edge: rgb(255 255 255 / 72%);
+	--glass-shadow: 0 0 0 1px rgb(15 23 42 / 6%), 0 12px 36px rgb(15 23 42 / 7%);
 	--border-subtle: #e5e7eb;
 	--border-strong: #d1d5db;
 	--text-primary: #111827;
@@ -17,8 +19,8 @@
 	--accent-bg: rgb(9 105 218 / 8%);
 	--reviewed-text: #1a7f37;
 	--reviewed-bg: #dafbe1;
-	--growing-text: #806000;
-	--growing-bg: #fff8c5;
+	--growing-text: #7c5600;
+	--growing-bg: #fef6d8;
 	--inbox-text: #57606a;
 	--inbox-bg: #afb8c133;
 	--content-width: 1080px;
@@ -36,7 +38,9 @@
 	--radius-sm: 4px;
 	--radius-md: 6px;
 	--radius-lg: 8px;
-	--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+	--font-sans:
+		system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+		"Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	/* Compatibility variables consumed by existing Markdown and search components. */
 	--bg: var(--bg-base);
@@ -65,9 +69,11 @@
 	--bg-subtle: #21262d;
 	--backdrop-wash: rgb(13 17 23 / 40%);
 	--glass-content: rgb(13 17 23 / 84%);
+	--glass-content-mobile: rgb(13 17 23 / 92%);
 	--glass-chrome: rgb(13 17 23 / 88%);
 	--glass-surface: rgb(22 27 34 / 72%);
 	--glass-edge: rgb(240 246 252 / 10%);
+	--glass-shadow: 0 0 0 1px rgb(240 246 252 / 8%), 0 12px 36px rgb(0 0 0 / 32%);
 	--border-subtle: #30363d;
 	--border-strong: #484f58;
 	--text-primary: #f0f6fc;

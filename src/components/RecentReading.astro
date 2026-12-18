@@ -28,6 +28,14 @@ const titles = Object.fromEntries(
 <script>
 	import { clearHistory, readHistory } from "../utils/reading-history";
 
+	function formatProgress(progress: number): string {
+		if (progress >= 0.95) return "已读完 · 回顾笔记 →";
+		if (progress >= 0.05) {
+			return `上次读至 ${Math.round(progress * 100)}% · 继续阅读 →`;
+		}
+		return "近期浏览 · 继续阅读 →";
+	}
+
 	const section = document.querySelector<HTMLElement>("#recent-reading");
 	if (section) {
 		const titles: Record<string, string> = JSON.parse(
@@ -43,11 +51,14 @@ const titles = Object.fromEntries(
 			for (const item of recent) {
 				const link = document.createElement("a");
 				link.className = "recent-item";
-				link.href = `/posts/${item.slug}/?resume=1`;
+				link.href =
+					item.progress >= 0.05
+						? `/posts/${item.slug}/?resume=1`
+						: `/posts/${item.slug}/`;
 				link.append(document.createTextNode(titles[item.slug]));
 
 				const info = document.createElement("span");
-				info.textContent = `上次读至 ${Math.round(item.progress * 100)}% · 继续阅读 →`;
+				info.textContent = formatProgress(item.progress);
 				link.append(info);
 
 				list.append(link);
