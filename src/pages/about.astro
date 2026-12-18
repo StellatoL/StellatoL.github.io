@@ -12,13 +12,15 @@ const { Content } = await render(about);
 	description="关于 Stellato、本站的阅读方式与笔记整理状态。"
 	section="关于本站"
 >
-	<header class="page-header">
-		<h1>关于本站</h1>
-		<p>这里是 Stellato 的学习知识库，持续记录与整理课程和工程笔记。</p>
-	</header>
-	<article class="about-content article-body">
-		<Content />
-	</article>
+	<section class="surface-card">
+		<header class="page-header">
+			<h1 class="accent-title">关于本站</h1>
+			<p>这里是 Stellato 的学习知识库，持续记录与整理课程和工程笔记。</p>
+		</header>
+		<article class="about-content article-body">
+			<Content />
+		</article>
+	</section>
 </Layout>
 
 <style>

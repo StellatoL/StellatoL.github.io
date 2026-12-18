@@ -10,14 +10,13 @@ const categories = await getCategoryList();
 	description="通过旧分类查找公开笔记，或转入新的学习专题。"
 	section="知识库"
 >
-	<header class="page-header">
-		<h1>分类索引</h1>
-		<p>保留早期笔记的分类入口。想按学习顺序阅读，可以前往六个专题。</p>
-	</header>
-
-	<section class="panel index-panel" aria-labelledby="category-heading">
+	<section class="surface-card" aria-labelledby="category-heading">
+		<header class="page-header">
+			<h1 class="accent-title">分类索引</h1>
+			<p>保留早期笔记的分类入口。想按学习顺序阅读，可以前往六个专题。</p>
+		</header>
 		<div class="section-heading">
-			<h2 id="category-heading">全部分类</h2>
+			<h2 id="category-heading" class="accent-heading">全部分类</h2>
 			<span class="small muted">{categories.length} 个</span>
 		</div>
 		<ul class="category-list">
@@ -25,22 +24,18 @@ const categories = await getCategoryList();
 				<li>
 					<a href={category.url}>
 						<span>{category.name}</span>
-						<span class="stat-pill">{category.count} 篇</span>
+						<span class="count-pill">{category.count}</span>
 					</a>
 				</li>
 			))}
 		</ul>
+		<p class="index-foot">
+			<a class="text-link" href="/topics/">按学习专题浏览 →</a>
+		</p>
 	</section>
-
-	<p>
-		<a class="text-link" href="/topics/">按学习专题浏览 →</a>
-	</p>
 </Layout>
 
 <style>
-	.index-panel {
-		padding: 0;
-	}
 	.category-list {
 		list-style: none;
 		margin: 0;
@@ -50,10 +45,18 @@ const categories = await getCategoryList();
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: 1rem 0;
+		padding: 0.9rem 0.5rem;
 		border-bottom: 1px solid var(--border);
+		border-radius: var(--radius-md);
+	}
+	.category-list a:hover {
+		background: var(--bg-subtle);
 	}
 	.category-list li:last-child a {
 		border-bottom: 0;
+	}
+	.index-foot {
+		margin-top: 1.25rem;
+		margin-bottom: 0;
 	}
 </style>

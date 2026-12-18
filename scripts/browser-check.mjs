@@ -172,7 +172,7 @@ try {
 		assert.deepEqual(issues, []);
 	});
 	await check(
-		"homepage uses a single column, real topic counts and six recent entries",
+		"homepage uses floating cards with desktop sidebar, real topic counts and six recent entries",
 		async () => {
 			const content = await checkContent(repo);
 			const publicPosts = [...content.posts.values()].filter(
@@ -185,12 +185,15 @@ try {
 				await viewport(width);
 				await visit("/");
 				const home = await cdp.evaluate(`(() => {
-					const blocks = [...document.querySelectorAll('main > .home-intro, main > .home-search, main > .home-section')].map(element => {
+					const sidebarRect = document.querySelector('.site-sidebar')?.getBoundingClientRect();
+					const mainRect = document.querySelector('main').getBoundingClientRect();
+					const blocks = [...document.querySelectorAll('main > .home-hero, main > .home-section')].map(element => {
 						const rect = element.getBoundingClientRect();
 						return {left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom};
 					});
 					return {
 						blocks,
+						sidebarVisible: Boolean(sidebarRect && sidebarRect.width > 100 && sidebarRect.right <= mainRect.left + 1),
 						headerHeight: document.querySelector('.site-header').getBoundingClientRect().height,
 						searchCount: Number(document.querySelector('.home-search').textContent.match(/[0-9]+/)?.[0]),
 						topics: [...document.querySelectorAll('.topic-grid .topic-card')].map(link => ({slug: link.pathname.split('/')[2], count: Number.parseInt(link.querySelector('.topic-count').textContent, 10), left: Math.round(link.getBoundingClientRect().left)})),
@@ -225,7 +228,12 @@ try {
 					Math.abs(home.headerHeight - 56) <= 1,
 					"header height is 56px",
 				);
-				assert.ok(home.blocks.length >= 4);
+				assert.equal(
+					home.sidebarVisible,
+					width === 1440,
+					"desktop shows left sidebar beside main content; mobile hides it",
+				);
+				assert.ok(home.blocks.length >= 3);
 				for (let index = 1; index < home.blocks.length; index++) {
 					const previous = home.blocks[index - 1];
 					const block = home.blocks[index];

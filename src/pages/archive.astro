@@ -31,12 +31,12 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 	section="知识库"
 	canonical="/archive/"
 >
-	<header class="page-header">
-		<h1>时间归档</h1>
-		<p>按最初发表的年份归档。旧分类与标签仍然可以使用，也可以回到专题继续阅读。</p>
-	</header>
+	<section class="surface-card" data-filter-list="archive" aria-label="文章归档">
+		<header class="page-header">
+			<h1 class="accent-title">时间归档</h1>
+			<p>按最初发表的年份归档。旧分类与标签仍然可以使用，也可以回到专题继续阅读。</p>
+		</header>
 
-	<section data-filter-list="archive" aria-label="文章归档">
 		<form class="filters panel" data-filter-form action="/archive/" method="get">
 			<fieldset class="filter-group" disabled>
 				<legend>分类</legend>
@@ -75,7 +75,7 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 
 		<div class="section-heading">
 			<div>
-				<h2>全部归档</h2>
+				<h2 class="accent-heading">全部归档</h2>
 				<p class="small muted" data-filter-summary>显示全部笔记</p>
 			</div>
 			<div class="filter-results">
@@ -153,11 +153,14 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 		margin: 0.4rem 0 0;
 	}
 	.archive-year {
-		margin-bottom: 2.5rem;
+		margin-bottom: 2rem;
+	}
+	.archive-year:last-of-type {
+		margin-bottom: 0;
 	}
 	.archive-year-heading {
-		font-size: 1.25rem;
-		margin: 0 0 1rem;
+		font-size: 1.15rem;
+		margin: 0 0 0.75rem;
 	}
 	[hidden] {
 		display: none !important;

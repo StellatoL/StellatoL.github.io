@@ -30,29 +30,28 @@ const resources = knowledge.resources.filter(
 	description={topic.description}
 	section="学习专题"
 >
-	<nav class="breadcrumb" aria-label="面包屑">
-		<a href="/topics/">全部专题</a>
-		<span aria-hidden="true">/</span>
-		<span>{topic.title}</span>
-	</nav>
-
-	<header class="page-header">
-		<h1>{topic.title}</h1>
+	<header class="surface-card page-header-card">
+		<nav class="breadcrumb" aria-label="面包屑">
+			<a href="/topics/">全部专题</a>
+			<span aria-hidden="true">/</span>
+			<span>{topic.title}</span>
+		</nav>
+		<h1 class="accent-title">{topic.title}</h1>
 		<p>{topic.description}</p>
 		<span class="stat-pill">{topic.posts.length} 篇笔记</span>
 	</header>
 
-	<aside class="panel topic-overview">
-		<h2>开始之前</h2>
+	<aside class="surface-card topic-overview">
+		<h2 class="accent-heading">开始之前</h2>
 		<p>{topic.prerequisites}</p>
 		<p class="small muted">
 			建议按下面的顺序阅读，也可以直接进入当前需要的内容。
 		</p>
 	</aside>
 
-	<section aria-labelledby="path-heading">
+	<section class="surface-card" aria-labelledby="path-heading">
 		<div class="section-heading">
-			<h2 id="path-heading">阅读路径</h2>
+			<h2 id="path-heading" class="accent-heading">阅读路径</h2>
 			<a class="text-link small" href={`/notes/?topic=${topic.slug}`}>
 				筛选此专题 →
 			</a>
@@ -74,9 +73,9 @@ const resources = knowledge.resources.filter(
 	</section>
 
 	{resources.length > 0 && (
-		<section aria-labelledby="resources-heading">
+		<section class="surface-card" aria-labelledby="resources-heading">
 			<div class="section-heading">
-				<h2 id="resources-heading">相关课程资料</h2>
+				<h2 id="resources-heading" class="accent-heading">相关课程资料</h2>
 				<a class="text-link small" href="/resources/">全部资源 →</a>
 			</div>
 			<div class="resource-grid">
@@ -89,24 +88,20 @@ const resources = knowledge.resources.filter(
 </Layout>
 
 <style>
-	.topic-overview {
-		display: block;
-		padding: 0 0 0 1.5rem;
-		margin-bottom: 2rem;
-	}
 	.topic-overview h2 {
 		font-size: 1.05rem;
 		margin: 0 0 0.7rem;
 	}
 	.topic-overview p {
 		line-height: 1.8;
+		margin-bottom: 0.5rem;
+	}
+	.topic-overview p:last-child {
+		margin-bottom: 0;
 	}
 	.topic-path {
 		list-style: none;
 		padding: 0;
 		margin: 0;
-	}
-	section + section {
-		margin-top: 2.5rem;
 	}
 </style>

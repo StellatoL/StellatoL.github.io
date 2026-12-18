@@ -13,11 +13,13 @@ const topicOptions = topics.map(({ slug, title }) => ({ slug, title }));
 	description="搜索公开学习笔记与课程导读，按专题、整理状态和内容类型筛选。"
 	noindex
 >
-	<header class="page-header">
-		<h1>搜索知识库</h1>
-		<p>按关键词查找公开笔记与课程导读，可结合专题、状态和类型筛选。</p>
-	</header>
-	<SearchPanel variant="page" topics={topicOptions} />
+	<section class="surface-card">
+		<header class="page-header">
+			<h1 class="accent-title">搜索知识库</h1>
+			<p>按关键词查找公开笔记与课程导读，可结合专题、状态和类型筛选。</p>
+		</header>
+		<SearchPanel variant="page" topics={topicOptions} />
+	</section>
 </Layout>
 
 <script>

@@ -9,15 +9,17 @@ import Layout from "@layouts/Layout.astro";
 	canonical="/archive/"
 	noindex
 >
-	<header class="page-header">
-		<h1>文章归档</h1>
-		<p>所有公开文章已集中到时间归档，旧分类和标签仍然保留。</p>
-	</header>
-	<div class="panel empty-state">
-		<a class="button button-primary" href="/archive/" id="archive-destination">
-			进入时间归档 →
-		</a>
-	</div>
+	<section class="surface-card">
+		<header class="page-header">
+			<h1 class="accent-title">文章归档</h1>
+			<p>所有公开文章已集中到时间归档，旧分类和标签仍然保留。</p>
+		</header>
+		<div class="empty-state">
+			<a class="button button-primary" href="/archive/" id="archive-destination">
+				进入时间归档 →
+			</a>
+		</div>
+	</section>
 </Layout>
 
 <script>

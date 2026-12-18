@@ -29,18 +29,20 @@ if (ungrouped.length) {
 	description="按专题查看课程 PDF、文件大小和配套阅读导引。"
 	section="课程资源"
 >
-	<header class="page-header">
-		<h1>课程资源</h1>
+	<header class="surface-card page-header-card">
+		<h1 class="accent-title">课程资源</h1>
 		<p>{resources.length} 份公开课程资料。先读导引，再按需打开或下载 PDF。</p>
 	</header>
 
 	{groups.map((group) => (
 		<section
-			class="resource-group"
+			class="surface-card resource-group"
 			aria-labelledby={`resources-${group.slug}`}
 		>
 			<div class="section-heading">
-				<h2 id={`resources-${group.slug}`}>{group.title}</h2>
+				<h2 id={`resources-${group.slug}`} class="accent-heading">
+					{group.title}
+				</h2>
 				<span class="small muted">{group.resources.length} 份资料</span>
 			</div>
 			<div class="resource-grid">
@@ -63,7 +65,7 @@ if (ungrouped.length) {
 	))}
 
 	{resources.length === 0 && (
-		<div class="empty-state">
+		<div class="surface-card empty-state">
 			<h2>暂时没有公开资料</h2>
 			<p>可以先从专题进入现有笔记。</p>
 			<a href="/topics/" class="text-link">浏览学习专题 →</a>
@@ -82,7 +84,7 @@ if (ungrouped.length) {
 	}
 	.resource-details {
 		font-size: 12px;
-		padding: 0 0 16px;
+		padding: 0 0 8px;
 	}
 	.resource-details summary {
 		cursor: pointer;

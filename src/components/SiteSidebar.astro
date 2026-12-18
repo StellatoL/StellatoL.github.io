@@ -1,0 +1,96 @@
+---
+import { profileConfig } from "../config";
+import { getKnowledge, getTagList } from "../utils/content-utils";
+import Icon from "./Icon.astro";
+
+const { posts, topics, resources } = await getKnowledge();
+const tags = (await getTagList()).slice(0, 10);
+const current = Astro.url.pathname;
+const github = profileConfig.links[0];
+---
+
+<aside class="site-sidebar" aria-label="个人名片与专题导航" data-pagefind-ignore>
+	<section class="surface-card profile-card" aria-label="关于作者">
+		<a class="profile-avatar-wrap" href="/about/" aria-label="了解更多关于 Stellato">
+			<img
+				src={profileConfig.avatar || "/images/avatar.webp"}
+				alt={`${profileConfig.name} 的头像`}
+				width="240"
+				height="240"
+				loading="eager"
+				decoding="async"
+				class="profile-avatar"
+			/>
+		</a>
+		<div class="profile-identity">
+			<div class="profile-name">{profileConfig.name}</div>
+			<div class="profile-bar" aria-hidden="true"></div>
+			<p class="profile-bio">{profileConfig.bio}</p>
+		</div>
+		<div class="profile-stats" aria-label="知识库统计">
+			<a href="/notes/">
+				<strong>{posts.length}</strong>
+				<span>笔记</span>
+			</a>
+			<a href="/topics/">
+				<strong>{topics.length}</strong>
+				<span>专题</span>
+			</a>
+			<a href="/resources/">
+				<strong>{resources.length}</strong>
+				<span>资料</span>
+			</a>
+		</div>
+		{github && (
+			<a
+				class="profile-link"
+				href={github.url}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<Icon name="github" size={16} />
+				<span>{github.name}</span>
+			</a>
+		)}
+	</section>
+
+	<section class="surface-card sidebar-card" aria-labelledby="sidebar-topics-heading">
+		<div class="sidebar-card-head">
+			<h2 id="sidebar-topics-heading" class="accent-heading">学习专题</h2>
+			<a class="sidebar-more" href="/topics/">全部</a>
+		</div>
+		<ul class="sidebar-topic-list">
+			{topics.map((topic) => {
+				const isActive = current === `/topics/${topic.slug}/`;
+				return (
+					<li>
+						<a
+							href={`/topics/${topic.slug}/`}
+							aria-current={isActive ? "page" : undefined}
+						>
+							<span>{topic.title}</span>
+							<span class="count-pill">{topic.posts.length}</span>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
+	</section>
+
+	<section class="surface-card sidebar-card" aria-labelledby="sidebar-tags-heading">
+		<div class="sidebar-card-head">
+			<h2 id="sidebar-tags-heading" class="accent-heading">标签</h2>
+			<a class="sidebar-more" href="/tags/">更多</a>
+		</div>
+		<div class="sidebar-tag-cloud">
+			{tags.map((tag) => (
+				<a
+					class="soft-tag"
+					href={`/archive/?tag=${encodeURIComponent(tag.name)}`}
+				>
+					{tag.name}
+				</a>
+			))}
+		</div>
+	</section>
+</aside>

@@ -11,14 +11,13 @@ const { topics } = await getKnowledge();
 	description="从六个专题进入课程资料和学习笔记，按建议顺序继续阅读。"
 	section="学习专题"
 >
-	<header class="page-header">
-		<h1>学习专题</h1>
-		<p>六个学习方向，按建议顺序阅读笔记，查阅相关课程资料。</p>
-	</header>
-
-	<section aria-labelledby="topics-heading">
+	<section class="surface-card" aria-labelledby="topics-heading">
+		<header class="page-header">
+			<h1 class="accent-title">学习专题</h1>
+			<p>六个学习方向，按建议顺序阅读笔记，查阅相关课程资料。</p>
+		</header>
 		<div class="section-heading">
-			<h2 id="topics-heading">选择一个学习方向</h2>
+			<h2 id="topics-heading" class="accent-heading">选择一个学习方向</h2>
 			<span class="small muted">{topics.length} 个专题</span>
 		</div>
 		<div class="topic-grid">
@@ -28,8 +27,8 @@ const { topics } = await getKnowledge();
 		</div>
 	</section>
 
-	<aside class="panel topic-overview">
-		<h2>如何选择起点</h2>
+	<aside class="surface-card topic-overview">
+		<h2 class="accent-heading">如何选择起点</h2>
 		<p>
 			初次阅读可从数学与物理、C语言基础开始；带着具体问题时，可以直接打开对应笔记。路径顺序是阅读建议，未完成的笔记会明确标注状态。
 		</p>
@@ -38,14 +37,9 @@ const { topics } = await getKnowledge();
 </Layout>
 
 <style>
-	.topic-overview {
-		display: block;
-		margin-top: 2rem;
-		padding: 0 0 0 1.5rem;
-	}
 	.topic-overview h2 {
 		font-size: 1.05rem;
-		margin: 0 0 0.6rem;
+		margin: 0 0 0.75rem;
 	}
 	.topic-overview p {
 		color: var(--muted);

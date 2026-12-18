@@ -22,7 +22,7 @@ export function initializeShellControls() {
 		document.documentElement.dataset.theme = dark ? "dark" : "light";
 		document
 			.querySelector('meta[name="theme-color"]')
-			?.setAttribute("content", dark ? "#0d1117" : "#f8f9fa");
+			?.setAttribute("content", dark ? "#152022" : "#eef6f7");
 	}
 	themeSelect?.addEventListener("change", () => {
 		preference = normalizeTheme(themeSelect.value);
