@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { slug as headingSlug } from "github-slugger";
+import { findLegacyCandidates } from "./legacy-match-rules.mjs";
 import {
 	publicMetadata,
 	readNote,
@@ -88,19 +89,6 @@ async function safeFile(root, relative, label) {
 	if (!(await fs.stat(real)).isFile())
 		throw new Error(`${label}: expected a file`);
 	return real;
-}
-
-function candidatesFor(legacy, notes) {
-	const expected =
-		legacy.slug === "xun-huan-yu-pan-duan" ? "判断和循环" : legacy.data.title;
-	let matches = notes.filter(
-		(n) =>
-			path.posix.basename(n.relative, ".md") === expected ||
-			n.data.title === expected,
-	);
-	if (legacy.slug === "huan-jing-pei-zhi")
-		matches = matches.filter((n) => n.relative.endsWith("/C语言/环境配置.md"));
-	return matches;
 }
 
 // Atomicity covers every planned file, including the local ownership journal.
@@ -322,16 +310,19 @@ export async function syncNotes({
 	const legacy = [...existing.values()].filter(
 		(n) => !managedSlugs.has(n.slug),
 	);
-	const migration = legacy.map((n) => ({
-		slug: n.slug,
-		candidates: candidatesFor(n, notes).map((m) => m.relative),
-		status:
-			candidatesFor(n, notes).length === 1
-				? "candidate-only"
-				: candidatesFor(n, notes).length
-					? "ambiguous"
-					: "legacy-source-unavailable",
-	}));
+	const migration = legacy.map((n) => {
+		const candidates = findLegacyCandidates(n, notes);
+		return {
+			slug: n.slug,
+			candidates: candidates.map((m) => m.relative),
+			status:
+				candidates.length === 1
+					? "candidate-only"
+					: candidates.length
+						? "ambiguous"
+						: "legacy-source-unavailable",
+		};
+	});
 	const revocations = [];
 	const entrySource = new Map();
 	for (const entry of state.notes) {
@@ -380,7 +371,7 @@ export async function syncNotes({
 			throw new Error(
 				`${slug}: legacy output path differs from its slug; migrate its path before adoption`,
 			);
-		const candidates = candidatesFor(target, notes);
+		const candidates = findLegacyCandidates(target, notes);
 		const expected = baseline.notes.find((n) => n.slug === slug);
 		if (
 			candidates.length !== 1 ||

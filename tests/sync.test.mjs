@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { findLegacyCandidates } from "../scripts/lib/legacy-match-rules.mjs";
 import { readNote, writeNote } from "../scripts/lib/notes-frontmatter.mjs";
 import { hash } from "../scripts/lib/notes-sync.mjs";
 import { parseArgs, syncNotes } from "../scripts/notes-sync.mjs";
@@ -784,4 +785,34 @@ test("public resource fingerprints retain historical bytes without exposing sour
 		/Confidential|Source Name|vaultHash|lastSourceHash|lastOutputHash|attachments|\/pdfs\//,
 	);
 	assert.equal((await f.run()).changes.length, 0);
+});
+
+test("decoupled legacy match rules disambiguate historical titles and path suffixes", () => {
+	const notes = [
+		{ relative: "Courses/C++/环境配置.md", data: { title: "环境配置" } },
+		{ relative: "Courses/C语言/环境配置.md", data: { title: "环境配置" } },
+		{ relative: "Notes/判断和循环.md", data: {} },
+	];
+	assert.deepEqual(
+		findLegacyCandidates(
+			{ slug: "huan-jing-pei-zhi", data: { title: "环境配置" } },
+			notes,
+		).map((n) => n.relative),
+		["Courses/C语言/环境配置.md"],
+	);
+	assert.deepEqual(
+		findLegacyCandidates(
+			{ slug: "xun-huan-yu-pan-duan", data: { title: "循环与判断" } },
+			notes,
+		).map((n) => n.relative),
+		["Notes/判断和循环.md"],
+	);
+	assert.equal(
+		findLegacyCandidates(
+			{ slug: "huan-jing-pei-zhi", data: { title: "环境配置" } },
+			notes,
+			{},
+		).length,
+		2,
+	);
 });
