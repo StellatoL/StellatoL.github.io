@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 interface Props {
 	headings: MarkdownHeading[];
 }
+
 const { headings } = Astro.props;
 // rehype-autolink-headings appends one generated # to each heading's text.
 // Remove that marker only in the directory; keep authored text and slugs intact.
@@ -15,18 +16,55 @@ const shown = headings
 		text: heading.text.replace(/#$/, "").trimEnd(),
 	}));
 ---
-{shown.length > 0 && <>
-  <details class="article-toc" data-toc>
-    <summary>本文目录 <span aria-hidden="true">↕</span></summary>
-    <nav class="toc-links" aria-label="本文目录">{shown.map(h=><a href={`#${h.slug}`} class:list={[{'toc-sub':h.depth>=3}]}>{h.text}</a>)}</nav>
-  </details>
-  <button type="button" class="toc-launcher" data-toc-open aria-haspopup="dialog" aria-expanded="false" hidden><Icon name="menu" size={18}/><span>目录</span></button>
-  <dialog class="toc-dialog" data-toc-dialog aria-label="本文目录">
-    <div class="toc-dialog-head"><span>本文目录</span><button type="button" class="icon-button" data-toc-close aria-label="关闭目录"><Icon name="close"/></button></div>
-    <nav class="toc-links" data-toc-dialog-links aria-label="本文目录"/>
-  </dialog>
-</>}
+
+{shown.length > 0 && (
+	<>
+		<details class="article-toc" data-toc>
+			<summary>
+				<span>本文目录</span>
+				<span class="toc-toggle-icon" aria-hidden="true">
+					<Icon name="chevron" size={16} />
+				</span>
+			</summary>
+			<nav class="toc-links" aria-label="本文目录">
+				{shown.map((h) => (
+					<a href={`#${h.slug}`} class:list={[{ "toc-sub": h.depth >= 3 }]}>
+						{h.text}
+					</a>
+				))}
+			</nav>
+		</details>
+
+		<button
+			type="button"
+			class="toc-launcher"
+			data-toc-open
+			aria-haspopup="dialog"
+			aria-expanded="false"
+			hidden
+		>
+			<Icon name="menu" size={18} />
+			<span>目录</span>
+		</button>
+
+		<dialog class="toc-dialog" data-toc-dialog aria-label="本文目录">
+			<div class="toc-dialog-head">
+				<span>本文目录</span>
+				<button
+					type="button"
+					class="icon-button"
+					data-toc-close
+					aria-label="关闭目录"
+				>
+					<Icon name="close" />
+				</button>
+			</div>
+			<nav class="toc-links" data-toc-dialog-links aria-label="本文目录" />
+		</dialog>
+	</>
+)}
+
 <script>
-import { initializeTableOfContents } from '../utils/toc-controls';
-initializeTableOfContents();
+	import { initializeTableOfContents } from "../utils/toc-controls";
+	initializeTableOfContents();
 </script>

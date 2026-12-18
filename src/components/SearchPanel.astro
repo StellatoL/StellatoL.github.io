@@ -1,0 +1,128 @@
+---
+interface Props {
+	topics: { slug: string; title: string }[];
+	variant?: "dialog" | "page";
+}
+
+const { topics, variant = "dialog" } = Astro.props;
+const prefix = variant === "page" ? "page-search" : "search";
+const statuses = [
+	{ value: "inbox", label: "待整理" },
+	{ value: "growing", label: "更新中" },
+	{ value: "reviewed", label: "已校核" },
+];
+---
+
+<div
+	class:list={[{ "full-search": variant === "page" }]}
+	data-search-panel={variant}
+>
+	<form class="search-input-wrap" role="search">
+		<label class="sr-only" for={`${prefix}-input`}>搜索笔记</label>
+		<svg
+			width="21"
+			height="21"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.6"
+			aria-hidden="true"
+		>
+			<circle cx="10" cy="10" r="6"></circle>
+			<path d="m15 15 6 6"></path>
+		</svg>
+		<input
+			id={`${prefix}-input`}
+			type="search"
+			autocomplete="off"
+			placeholder="搜索概念、课程或代码…"
+			aria-controls={`${prefix}-results`}
+		/>
+		<button
+			type="button"
+			class="text-link small"
+			data-search-clear
+			hidden
+		>
+			清除
+		</button>
+	</form>
+
+	{variant === "page" && (
+		<div class="search-filters">
+			<fieldset>
+				<legend>专题</legend>
+				<div class="filter-options">
+					{topics.map((item) => (
+						<label class="filter-chip">
+							<input type="checkbox" name="topic" value={item.slug} />
+							{item.title}
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>状态</legend>
+				<div class="filter-options">
+					{statuses.map((item) => (
+						<label class="filter-chip">
+							<input type="checkbox" name="status" value={item.value} />
+							{item.label}
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend>类型</legend>
+				<div class="filter-options">
+					<label class="filter-chip">
+						<input type="checkbox" name="kind" value="note" />
+						笔记
+					</label>
+					<label class="filter-chip">
+						<input type="checkbox" name="kind" value="resource" />
+						资源导读
+					</label>
+				</div>
+			</fieldset>
+		</div>
+	)}
+
+	<div
+		id={`${prefix}-status`}
+		class="search-state small muted"
+		role="status"
+		aria-live="polite"
+	>
+		从一个关键词开始，例如「指针」「STM32」或「电路」。
+	</div>
+
+	<div
+		id={`${prefix}-results`}
+		class="search-results"
+		aria-busy="false"
+	></div>
+
+	{variant === "page" && (
+		<div class="search-state" data-search-load-more-wrap hidden>
+			<button type="button" class="button" data-search-load-more>
+				加载更多结果
+			</button>
+		</div>
+	)}
+
+	{variant === "dialog" && (
+		<div class="search-dialog-footer">
+			<span class="small muted">Tab 切换 · Enter 打开 · Esc 关闭</span>
+			<a class="text-link small" href="/search/" data-search-full-link>
+				完整搜索与筛选 →
+			</a>
+		</div>
+	)}
+
+	<noscript>
+		<p>
+			搜索需要 JavaScript。你可以直接<a href="/notes/">浏览全部笔记</a>。
+		</p>
+	</noscript>
+</div>

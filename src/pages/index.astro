@@ -1,19 +1,71 @@
-﻿---
+---
 import Icon from "../components/Icon.astro";
 import NoteItem from "../components/NoteItem.astro";
 import RecentReading from "../components/RecentReading.astro";
 import TopicCard from "../components/TopicCard.astro";
 import Layout from "../layouts/Layout.astro";
 import { getKnowledge } from "../utils/content-utils";
+
 const { posts, topics } = await getKnowledge();
-const featured = posts.filter(post => post.data.featured && post.data.status !== "inbox").slice(0,3);
-const latest = posts.slice(0,6);
+const featured = posts
+	.filter((post) => post.data.featured && post.data.status !== "inbox")
+	.slice(0, 3);
+const latest = posts.slice(0, 6);
 ---
+
 <Layout description="Stellato 的个人学习知识库。记录数理、电路、C 语言、嵌入式与通信的学习笔记，提供专题路径与课程资源导读。">
-  <header class="home-intro"><h1>Stellato 的星空</h1><p>电子信息、嵌入式与计算机技术的学习笔记。记录问题，整理知识，随时回来查阅。</p></header>
-  <a class="home-search" href="/search/" data-search-open><Icon name="search" size={20}/><span>搜索 {posts.length} 篇笔记与资源导读…</span><kbd>Ctrl / ⌘ K</kbd></a>
-  <RecentReading posts={posts}/>
-  <section class="home-section" aria-labelledby="topics-title"><div class="section-heading"><h2 id="topics-title">专题浏览</h2><a class="text-link" href="/topics/">全部专题 <Icon name="arrow" size={15}/></a></div><div class="topic-grid">{topics.map((topic,index)=><TopicCard topic={topic} index={index} compact/>)}</div></section>
-  {featured.length>0 && <section class="home-section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">精选笔记</h2><a class="text-link" href="/about/#内容状态">内容状态说明</a></div><div class="notes-list">{featured.map(post=><NoteItem post={post} featured/>)}</div></section>}
-  <section class="home-section" aria-labelledby="recent-title"><div class="section-heading"><h2 id="recent-title">最近更新</h2><a class="text-link" href="/notes/">查看全部 {posts.length} 篇 <Icon name="arrow" size={15}/></a></div><div class="notes-list">{latest.map(post=><NoteItem post={post}/>)}</div></section>
+	<header class="home-intro">
+		<h1>Stellato 的星空</h1>
+		<p>电子信息、嵌入式与计算机技术的学习笔记。记录问题，整理知识，随时回来查阅。</p>
+	</header>
+
+	<a class="home-search" href="/search/" data-search-open>
+		<Icon name="search" size={20} />
+		<span>搜索 {posts.length} 篇笔记与资源导读…</span>
+		<kbd>Ctrl / ⌘ K</kbd>
+	</a>
+
+	<RecentReading posts={posts} />
+
+	<section class="home-section" aria-labelledby="topics-title">
+		<div class="section-heading">
+			<h2 id="topics-title">专题浏览</h2>
+			<a class="text-link" href="/topics/">
+				全部专题 <Icon name="arrow" size={15} />
+			</a>
+		</div>
+		<div class="topic-grid">
+			{topics.map((topic, index) => (
+				<TopicCard topic={topic} index={index} compact />
+			))}
+		</div>
+	</section>
+
+	{featured.length > 0 && (
+		<section class="home-section" aria-labelledby="featured-title">
+			<div class="section-heading">
+				<h2 id="featured-title">精选笔记</h2>
+				<a class="text-link" href="/about/#内容状态">内容状态说明</a>
+			</div>
+			<div class="notes-list">
+				{featured.map((post) => (
+					<NoteItem post={post} featured />
+				))}
+			</div>
+		</section>
+	)}
+
+	<section class="home-section" aria-labelledby="recent-title">
+		<div class="section-heading">
+			<h2 id="recent-title">最近更新</h2>
+			<a class="text-link" href="/notes/">
+				查看全部 {posts.length} 篇 <Icon name="arrow" size={15} />
+			</a>
+		</div>
+		<div class="notes-list">
+			{latest.map((post) => (
+				<NoteItem post={post} />
+			))}
+		</div>
+	</section>
 </Layout>

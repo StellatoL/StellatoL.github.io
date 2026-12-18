@@ -1,12 +1,66 @@
-﻿---
-import type { PostForList } from "../utils/content-utils";
-interface Props { posts: PostForList[]; }
-const { posts } = Astro.props;
-const titles = Object.fromEntries(posts.map(post => [post.slug,post.data.title]));
 ---
-<section class="recent-section" id="recent-reading" hidden data-titles={JSON.stringify(titles)} aria-labelledby="reading-title"><div class="section-heading"><h2 id="reading-title">最近阅读</h2><button id="clear-reading" class="text-link small">清除本机记录</button></div><div class="recent-list"></div></section>
+import type { PostForList } from "../utils/content-utils";
+
+interface Props {
+	posts: PostForList[];
+}
+
+const { posts } = Astro.props;
+const titles = Object.fromEntries(
+	posts.map((post) => [post.slug, post.data.title]),
+);
+---
+
+<section
+	class="recent-section"
+	id="recent-reading"
+	hidden
+	data-titles={JSON.stringify(titles)}
+	aria-labelledby="reading-title"
+>
+	<div class="section-heading">
+		<h2 id="reading-title">最近阅读</h2>
+		<button id="clear-reading" class="text-link small">清除本机记录</button>
+	</div>
+	<div class="recent-list"></div>
+</section>
+
 <script>
-import {readHistory,clearHistory} from '../utils/reading-history';
-const section=document.querySelector<HTMLElement>('#recent-reading');
-if(section){const titles:Record<string,string>=JSON.parse(section.dataset.titles||'{}');const list=section.querySelector('.recent-list');const recent=readHistory().filter(item=>Object.hasOwn(titles,item.slug)).slice(0,3);if(recent.length&&list){section.hidden=false;for(const item of recent){const link=document.createElement('a');link.className='recent-item';link.href=`/posts/${item.slug}/?resume=1`;link.append(document.createTextNode(titles[item.slug]));const info=document.createElement('span');info.textContent=`上次读至 ${Math.round(item.progress*100)}% · 继续阅读 →`;link.append(info);list.append(link);}}document.querySelector('#clear-reading')?.addEventListener('click',()=>{clearHistory();section.hidden=true;list?.replaceChildren();document.querySelector<HTMLElement>('.home-search')?.focus();});}
+	import { clearHistory, readHistory } from "../utils/reading-history";
+
+	const section = document.querySelector<HTMLElement>("#recent-reading");
+	if (section) {
+		const titles: Record<string, string> = JSON.parse(
+			section.dataset.titles || "{}",
+		);
+		const list = section.querySelector(".recent-list");
+		const recent = readHistory()
+			.filter((item) => Object.hasOwn(titles, item.slug))
+			.slice(0, 3);
+
+		if (recent.length && list) {
+			section.hidden = false;
+			for (const item of recent) {
+				const link = document.createElement("a");
+				link.className = "recent-item";
+				link.href = `/posts/${item.slug}/?resume=1`;
+				link.append(document.createTextNode(titles[item.slug]));
+
+				const info = document.createElement("span");
+				info.textContent = `上次读至 ${Math.round(item.progress * 100)}% · 继续阅读 →`;
+				link.append(info);
+
+				list.append(link);
+			}
+		}
+
+		document
+			.querySelector("#clear-reading")
+			?.addEventListener("click", () => {
+				clearHistory();
+				section.hidden = true;
+				list?.replaceChildren();
+				document.querySelector<HTMLElement>(".home-search")?.focus();
+			});
+	}
 </script>

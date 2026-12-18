@@ -1,8 +1,8 @@
 import type { CollectionEntry } from "astro:content";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
 import { getKnowledge } from "./knowledge-utils";
+
+const UNCATEGORIZED = "未分类";
 
 export type {
 	Knowledge,
@@ -32,23 +32,31 @@ export async function getSortedPosts() {
 		},
 	}));
 }
+
 export async function getSortedPostsList(): Promise<PostForList[]> {
 	return (await getKnowledge()).posts.map(({ slug, data }) => ({ slug, data }));
 }
+
 export type Tag = { name: string; count: number };
+
 export async function getTagList(): Promise<Tag[]> {
 	const count = new Map<string, number>();
-	for (const post of await getSortedPostsList())
-		for (const tag of post.data.tags) count.set(tag, (count.get(tag) ?? 0) + 1);
+	for (const post of await getSortedPostsList()) {
+		for (const tag of post.data.tags) {
+			count.set(tag, (count.get(tag) ?? 0) + 1);
+		}
+	}
 	return [...count]
 		.sort(([a], [b]) => a.localeCompare(b))
 		.map(([name, total]) => ({ name, count: total }));
 }
+
 export type Category = { name: string; count: number; url: string };
+
 export async function getCategoryList(): Promise<Category[]> {
 	const count = new Map<string, number>();
 	for (const post of await getSortedPostsList()) {
-		const category = post.data.category?.trim() || i18n(I18nKey.uncategorized);
+		const category = post.data.category?.trim() || UNCATEGORIZED;
 		count.set(category, (count.get(category) ?? 0) + 1);
 	}
 	return [...count]

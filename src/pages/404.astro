@@ -2,8 +2,36 @@
 import Icon from "@components/Icon.astro";
 import Layout from "@layouts/Layout.astro";
 ---
-<Layout title="页面未找到" description="这个页面暂时无法找到，可以搜索笔记或从首页继续阅读。" noindex>
-  <header class="page-header"><span class="eyebrow">404 / A LITTLE OFF THE PATH</span><h1>这条路，暂时没有笔记。</h1><p>链接可能已更改，或内容尚未公开。试着搜索关键词，也可以从专题重新出发。</p></header>
-  <div class="panel empty-state"><div class="recovery-actions"><button type="button" class="button button-primary" data-search-open><Icon name="search" size={18}/>搜索笔记</button><a class="button" href="/">返回首页 <Icon name="arrow" size={18}/></a><a class="text-link" href="/topics/">浏览专题</a></div></div>
+
+<Layout
+	title="页面未找到"
+	description="这个页面暂时无法找到，可以搜索笔记或从首页继续阅读。"
+	noindex
+>
+	<header class="page-header">
+		<h1>页面未找到</h1>
+		<p>链接可能已变更，或对应笔记尚未公开。可以搜索关键词，或返回首页继续查找。</p>
+	</header>
+	<div class="panel empty-state">
+		<div class="recovery-actions">
+			<button type="button" class="button button-primary" data-search-open>
+				<Icon name="search" size={18} />
+				搜索笔记
+			</button>
+			<a class="button" href="/">
+				返回首页 <Icon name="arrow" size={18} />
+			</a>
+			<a class="text-link" href="/topics/">浏览专题</a>
+		</div>
+	</div>
 </Layout>
-<style>.recovery-actions {display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap}</style>
+
+<style>
+	.recovery-actions {
+		display: flex;
+		gap: 1rem;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+</style>

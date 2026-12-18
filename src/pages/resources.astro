@@ -1,16 +1,107 @@
-﻿---
+---
 import ResourceCard from "@components/ResourceCard.astro";
 import Layout from "@layouts/Layout.astro";
 import { getKnowledge } from "@utils/content-utils";
+
 const { resources, topics, posts } = await getKnowledge();
-const primaryTopic = (slug: string | null) => posts.find(post => post.slug === slug)?.data.topics[0];
-const groups = topics.map(topic => ({ title: topic.title, slug: topic.slug, resources: resources.filter(resource => primaryTopic(resource.noteSlug) === topic.slug) })).filter(group => group.resources.length);
-const ungrouped = resources.filter(resource => !topics.some(topic => topic.slug === primaryTopic(resource.noteSlug)));
-if (ungrouped.length) groups.push({title:'其他资料',slug:'other',resources:ungrouped});
+const primaryTopic = (slug: string | null) =>
+	posts.find((post) => post.slug === slug)?.data.topics[0];
+const groups = topics
+	.map((topic) => ({
+		title: topic.title,
+		slug: topic.slug,
+		resources: resources.filter(
+			(resource) => primaryTopic(resource.noteSlug) === topic.slug,
+		),
+	}))
+	.filter((group) => group.resources.length);
+const ungrouped = resources.filter(
+	(resource) =>
+		!topics.some((topic) => topic.slug === primaryTopic(resource.noteSlug)),
+);
+if (ungrouped.length) {
+	groups.push({ title: "其他资料", slug: "other", resources: ungrouped });
+}
 ---
-<Layout title="课程资源" description="按专题查看课程 PDF、文件大小和配套阅读导引。" section="课程资源">
-  <header class="page-header"><h1>课程资源</h1><p>{resources.length} 份公开课程资料。先读导引，再按需打开或下载 PDF。</p></header>
-  {groups.map(group => <section class="resource-group" aria-labelledby={`resources-${group.slug}`}><div class="section-heading"><h2 id={`resources-${group.slug}`}>{group.title}</h2><span class="small muted">{group.resources.length} 份资料</span></div><div class="resource-grid">{group.resources.map(resource => <div class="resource-entry"><ResourceCard resource={resource}/><details class="resource-details"><summary>文件信息与校验</summary><dl><dt>文件大小</dt><dd>{resource.bytes.toLocaleString("zh-CN")} 字节</dd><dt>SHA-256</dt><dd class="checksum">{resource.sha256}</dd></dl></details></div>)}</div></section>)}
-  {resources.length === 0 && <div class="empty-state"><h2>暂时没有公开资料</h2><p>可以先从专题进入现有笔记。</p><a href="/topics/" class="text-link">浏览学习专题 →</a></div>}
+
+<Layout
+	title="课程资源"
+	description="按专题查看课程 PDF、文件大小和配套阅读导引。"
+	section="课程资源"
+>
+	<header class="page-header">
+		<h1>课程资源</h1>
+		<p>{resources.length} 份公开课程资料。先读导引，再按需打开或下载 PDF。</p>
+	</header>
+
+	{groups.map((group) => (
+		<section
+			class="resource-group"
+			aria-labelledby={`resources-${group.slug}`}
+		>
+			<div class="section-heading">
+				<h2 id={`resources-${group.slug}`}>{group.title}</h2>
+				<span class="small muted">{group.resources.length} 份资料</span>
+			</div>
+			<div class="resource-grid">
+				{group.resources.map((resource) => (
+					<div class="resource-entry">
+						<ResourceCard resource={resource} />
+						<details class="resource-details">
+							<summary>文件信息与校验</summary>
+							<dl>
+								<dt>文件大小</dt>
+								<dd>{resource.bytes.toLocaleString("zh-CN")} 字节</dd>
+								<dt>SHA-256</dt>
+								<dd class="checksum">{resource.sha256}</dd>
+							</dl>
+						</details>
+					</div>
+				))}
+			</div>
+		</section>
+	))}
+
+	{resources.length === 0 && (
+		<div class="empty-state">
+			<h2>暂时没有公开资料</h2>
+			<p>可以先从专题进入现有笔记。</p>
+			<a href="/topics/" class="text-link">浏览学习专题 →</a>
+		</div>
+	)}
 </Layout>
-<style>.resource-entry {min-width:0;display:flex;flex-direction:column}.resource-entry :global(.resource-card) {flex:1}.resource-details {font-size:12px;padding:0 0 16px}.resource-details summary {cursor:pointer;color:var(--muted);min-height:44px;align-content:center}.resource-details dl {margin-top:12px}.resource-details dt {font-weight:600}.resource-details dd {margin:4px 0 12px}.checksum {overflow-wrap:anywhere;font-family:monospace;line-height:1.6}</style>
+
+<style>
+	.resource-entry {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.resource-entry :global(.resource-card) {
+		flex: 1;
+	}
+	.resource-details {
+		font-size: 12px;
+		padding: 0 0 16px;
+	}
+	.resource-details summary {
+		cursor: pointer;
+		color: var(--muted);
+		min-height: 44px;
+		align-content: center;
+	}
+	.resource-details dl {
+		margin-top: 12px;
+	}
+	.resource-details dt {
+		font-weight: 600;
+	}
+	.resource-details dd {
+		margin: 4px 0 12px;
+	}
+	.checksum {
+		overflow-wrap: anywhere;
+		font-family: monospace;
+		line-height: 1.6;
+	}
+</style>

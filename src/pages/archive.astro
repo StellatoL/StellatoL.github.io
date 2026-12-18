@@ -24,22 +24,142 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort(
 );
 const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 ---
-<Layout title="时间归档" description="按发表年份查看全部公开笔记，也可按标签和分类查找旧文章。" section="知识库" canonical="/archive/">
-  <header class="page-header"><h1>时间归档</h1><p>按最初发表的年份归档。旧分类与标签仍然可以使用，也可以回到专题继续阅读。</p></header>
-  <section data-filter-list="archive" aria-label="文章归档">
-    <form class="filters panel" data-filter-form action="/archive/" method="get">
-      <fieldset class="filter-group" disabled><legend>分类</legend><div class="filter-options">{categories.map(category => <label class="filter-chip"><input type="checkbox" name="category" value={category}/><span>{category}</span></label>)}{hasUncategorized && <label class="filter-chip"><input type="checkbox" name="uncategorized" value="true"/><span>未分类</span></label>}</div></fieldset>
-      <fieldset class="filter-group" disabled><legend>标签</legend><div class="filter-options">{tags.map(tag => <label class="filter-chip"><input type="checkbox" name="tag" value={tag}/><span>{tag}</span></label>)}</div></fieldset>
-      <noscript><p class="small muted">当前按年份显示全部文章，可使用浏览器页面查找定位内容。</p></noscript>
-    </form>
-    <div class="section-heading"><div><h2>全部归档</h2><p class="small muted" data-filter-summary>显示全部笔记</p></div><div class="filter-results"><span class="small muted" data-result-count aria-live="polite">{posts.length} / {posts.length} 篇</span><button type="button" class="text-link small" data-clear-filters hidden>清除筛选</button></div></div>
-    {years.map(year => <section class="archive-year" data-list-group aria-labelledby={`year-${year}`}><h2 id={`year-${year}`} class="archive-year-heading">{year}<span class="small muted"> / {ordered.filter(post => post.data.published.getUTCFullYear()===year).length} 篇</span></h2><div class="notes-list panel">{ordered.filter(post => post.data.published.getUTCFullYear()===year).map(post => <div class="archive-entry" data-list-item data-topics={JSON.stringify(post.data.topics)} data-status={post.data.status} data-kind={post.data.kind} data-category={post.data.category || ""} data-tags={JSON.stringify(post.data.tags)}><NoteItem post={post} compact publishedDate/></div>)}</div></section>)}
-    <div class="empty-state panel" data-empty-state hidden><h2>没有符合条件的文章</h2><p>可以减少筛选条件，或清除筛选查看完整归档。</p></div>
-  </section>
+
+<Layout
+	title="时间归档"
+	description="按发表年份查看全部公开笔记，也可按标签和分类查找旧文章。"
+	section="知识库"
+	canonical="/archive/"
+>
+	<header class="page-header">
+		<h1>时间归档</h1>
+		<p>按最初发表的年份归档。旧分类与标签仍然可以使用，也可以回到专题继续阅读。</p>
+	</header>
+
+	<section data-filter-list="archive" aria-label="文章归档">
+		<form class="filters panel" data-filter-form action="/archive/" method="get">
+			<fieldset class="filter-group" disabled>
+				<legend>分类</legend>
+				<div class="filter-options">
+					{categories.map((category) => (
+						<label class="filter-chip">
+							<input type="checkbox" name="category" value={category} />
+							<span>{category}</span>
+						</label>
+					))}
+					{hasUncategorized && (
+						<label class="filter-chip">
+							<input type="checkbox" name="uncategorized" value="true" />
+							<span>未分类</span>
+						</label>
+					)}
+				</div>
+			</fieldset>
+			<fieldset class="filter-group" disabled>
+				<legend>标签</legend>
+				<div class="filter-options">
+					{tags.map((tag) => (
+						<label class="filter-chip">
+							<input type="checkbox" name="tag" value={tag} />
+							<span>{tag}</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<noscript>
+				<p class="small muted">
+					当前按年份显示全部文章，可使用浏览器页面查找定位内容。
+				</p>
+			</noscript>
+		</form>
+
+		<div class="section-heading">
+			<div>
+				<h2>全部归档</h2>
+				<p class="small muted" data-filter-summary>显示全部笔记</p>
+			</div>
+			<div class="filter-results">
+				<span class="small muted" data-result-count aria-live="polite">
+					{posts.length} / {posts.length} 篇
+				</span>
+				<button
+					type="button"
+					class="text-link small"
+					data-clear-filters
+					hidden
+				>
+					清除筛选
+				</button>
+			</div>
+		</div>
+
+		{years.map((year) => {
+			const yearPosts = ordered.filter(
+				(post) => post.data.published.getUTCFullYear() === year,
+			);
+			return (
+				<section
+					class="archive-year"
+					data-list-group
+					aria-labelledby={`year-${year}`}
+				>
+					<h2 id={`year-${year}`} class="archive-year-heading">
+						{year}
+						<span class="small muted"> / {yearPosts.length} 篇</span>
+					</h2>
+					<div class="notes-list panel">
+						{yearPosts.map((post) => (
+							<div
+								class="archive-entry"
+								data-list-item
+								data-topics={JSON.stringify(post.data.topics)}
+								data-status={post.data.status}
+								data-kind={post.data.kind}
+								data-category={post.data.category || ""}
+								data-tags={JSON.stringify(post.data.tags)}
+							>
+								<NoteItem post={post} compact publishedDate />
+							</div>
+						))}
+					</div>
+				</section>
+			);
+		})}
+
+		<div class="empty-state panel" data-empty-state hidden>
+			<h2>没有符合条件的文章</h2>
+			<p>可以减少筛选条件，或清除筛选查看完整归档。</p>
+		</div>
+	</section>
 </Layout>
+
 <script>
-  import { mountListFilters } from "@utils/list-filters";
-  const root = document.querySelector<HTMLElement>('[data-filter-list="archive"]');
-  if (root) mountListFilters(root, ["tag", "category"]);
+	import { mountListFilters } from "@utils/list-filters";
+
+	const root = document.querySelector<HTMLElement>(
+		'[data-filter-list="archive"]',
+	);
+	if (root) mountListFilters(root, ["tag", "category"]);
 </script>
-<style>.filter-results {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.section-heading p {margin:.4rem 0 0}.archive-year {margin-bottom:2.5rem}.archive-year-heading {font-size:1.25rem;margin:0 0 1rem}[hidden] {display:none!important}</style>
+
+<style>
+	.filter-results {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.section-heading p {
+		margin: 0.4rem 0 0;
+	}
+	.archive-year {
+		margin-bottom: 2.5rem;
+	}
+	.archive-year-heading {
+		font-size: 1.25rem;
+		margin: 0 0 1rem;
+	}
+	[hidden] {
+		display: none !important;
+	}
+</style>

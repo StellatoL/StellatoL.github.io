@@ -1,12 +1,13 @@
 ---
 import type { MarkdownHeading } from "astro";
 import Icon from "../components/Icon.astro";
-import Search from "../components/Search.svelte";
+import SearchPanel from "../components/SearchPanel.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { profileConfig, siteConfig } from "../config";
 import { getKnowledge } from "../utils/content-utils";
 import "../styles/reference-theme.css";
+
 interface Props {
 	title?: string;
 	description?: string;
@@ -18,12 +19,14 @@ interface Props {
 	lang?: string;
 	setOGTypeArticle?: boolean;
 }
+
 const {
 	title,
 	description = siteConfig.subtitle,
 	canonical,
 	noindex = false,
 } = Astro.props;
+
 const { topics } = await getKnowledge();
 const current = Astro.url.pathname;
 const site = Astro.site ?? new URL("https://stellatol.github.io/");
@@ -32,35 +35,90 @@ const pageTitle = title
 	? `${title} · ${siteConfig.title}`
 	: `${siteConfig.title} · 学习知识库`;
 const shareImage = new URL("/share/default.png", site).href;
+const topicOptions = topics.map(({ slug, title: topicTitle }) => ({
+	slug,
+	title: topicTitle,
+}));
 ---
+
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>{pageTitle}</title><meta name="description" content={description}/><meta name="author" content={profileConfig.name}/>
-  <link rel="canonical" href={canonicalUrl}/>{noindex && <meta name="robots" content="noindex,follow"/>}
-  <meta property="og:type" content={current.startsWith('/posts/')?'article':'website'}/><meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/><meta property="og:url" content={canonicalUrl}/><meta property="og:site_name" content={siteConfig.title}/><meta property="og:locale" content="zh_CN"/>
-  <meta property="og:image" content={shareImage}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={pageTitle}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={shareImage}/>
-  <meta name="theme-color" content="#f8f9fa"/>
-  <link rel="icon" href="/favicon/favicon-light-32.png" sizes="32x32"/><link rel="alternate" type="application/rss+xml" title="Stellato 的学习笔记" href="/rss.xml"/>
-  <script is:inline>
-    (() => { let preference='auto';try{preference=localStorage.getItem('theme')||'auto';}catch{}if(!['auto','light','dark'].includes(preference))preference='auto';const dark=preference==='dark'||(preference==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.classList.toggle('dark',dark);document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#0d1117':'#f8f9fa'); })();
-  </script>
-  <slot name="head"/>
-</head>
-<body>
-  <div class="site-backdrop" aria-hidden="true" data-pagefind-ignore></div>
-  <a class="skip-link" href="#main-content">跳到正文</a>
-  <div class="site-frame">
-    <SiteHeader/>
-    <main id="main-content" tabindex="-1" class="main-content"><slot/></main>
-    <SiteFooter/>
-  </div>
-  <dialog id="search-dialog" aria-label="搜索知识库"><div class="search-dialog-head"><span class="eyebrow">搜索知识库</span><button class="icon-button" data-search-close aria-label="关闭搜索"><Icon name="close"/></button></div><Search client:load topics={topics.map(({slug,title})=>({slug,title}))} variant="dialog"/></dialog>
-  <script>
-    import { initializeShellControls } from "../utils/shell-controls";
-    initializeShellControls();
-  </script>
-</body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={profileConfig.name} />
+		<link rel="canonical" href={canonicalUrl} />
+		{noindex && <meta name="robots" content="noindex,follow" />}
+		<meta
+			property="og:type"
+			content={current.startsWith("/posts/") ? "article" : "website"}
+		/>
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={siteConfig.title} />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:image" content={shareImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={shareImage} />
+		<meta name="theme-color" content="#f8f9fa" />
+		<link rel="icon" href="/favicon/favicon-light-32.png" sizes="32x32" />
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title="Stellato 的学习笔记"
+			href="/rss.xml"
+		/>
+		<script is:inline>
+			(() => {
+				let preference = "auto";
+				try {
+					preference = localStorage.getItem("theme") || "auto";
+				} catch {}
+				if (!["auto", "light", "dark"].includes(preference)) {
+					preference = "auto";
+				}
+				const dark =
+					preference === "dark" ||
+					(preference === "auto" &&
+						matchMedia("(prefers-color-scheme:dark)").matches);
+				document.documentElement.classList.toggle("dark", dark);
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+				document
+					.querySelector('meta[name="theme-color"]')
+					?.setAttribute("content", dark ? "#0d1117" : "#f8f9fa");
+			})();
+		</script>
+		<slot name="head" />
+	</head>
+	<body>
+		<div class="site-backdrop" aria-hidden="true" data-pagefind-ignore></div>
+		<a class="skip-link" href="#main-content">跳到正文</a>
+		<div class="site-frame">
+			<SiteHeader />
+			<main id="main-content" tabindex="-1" class="main-content">
+				<slot />
+			</main>
+			<SiteFooter />
+		</div>
+		<dialog id="search-dialog" aria-label="搜索知识库">
+			<div class="search-dialog-head">
+				<span class="eyebrow">搜索知识库</span>
+				<button class="icon-button" data-search-close aria-label="关闭搜索">
+					<Icon name="close" />
+				</button>
+			</div>
+			<SearchPanel topics={topicOptions} variant="dialog" />
+		</dialog>
+		<script>
+			import { initializeShellControls } from "../utils/shell-controls";
+			initializeShellControls();
+		</script>
+	</body>
 </html>

@@ -1,9 +1,10 @@
 @import "./design-tokens.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* { box-sizing: border-box; }
+/* Minimal native reset (replaces Tailwind Preflight). */
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { background: transparent; border: 0; padding: 0; }
+table { border-collapse: collapse; }
 html { scroll-padding-top: 80px; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg-base); color: var(--text-primary); font: 16px/1.65 var(--font-sans); isolation: isolate; }
 /* One fixed, clipped image layer; text and controls are never blurred. */

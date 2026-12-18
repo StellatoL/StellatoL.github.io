@@ -1,24 +1,67 @@
-﻿---
+---
 import type { PostForList } from "../utils/content-utils";
 import { getKnowledge, statusLabels } from "../utils/content-utils";
 import Icon from "./Icon.astro";
+
 interface Props {
-  post: PostForList;
-  compact?: boolean;
-  number?: number;
-  featured?: boolean;
-  publishedDate?: boolean;
+	post: PostForList;
+	compact?: boolean;
+	number?: number;
+	featured?: boolean;
+	publishedDate?: boolean;
 }
+
 const { post, number, featured = false, publishedDate = false } = Astro.props;
-const topic = (await getKnowledge()).topics.find(item => item.slug === post.data.topics[0]);
-const date = (publishedDate ? post.data.published : post.data.updated ?? post.data.published).toISOString().slice(0, 10);
+const topic = (await getKnowledge()).topics.find(
+	(item) => item.slug === post.data.topics[0],
+);
+const date = (
+	publishedDate
+		? post.data.published
+		: (post.data.updated ?? post.data.published)
+)
+	.toISOString()
+	.slice(0, 10);
 ---
-<article class:list={['note-item', {featured}]} data-note-slug={post.slug}>
-  <div class="note-row">
-    <div class="note-title">{number !== undefined && <span class="list-number" aria-hidden="true">{String(number).padStart(2,'0')}</span>}<h3><a href={`/posts/${post.slug}/`}>{post.data.title}</a></h3></div>
-    {topic ? <a class="note-topic" href={`/topics/${topic.slug}/`}>{topic.title}</a> : <span class="note-topic">学习笔记</span>}
-    <span class:list={['status',post.data.status]}>{statusLabels[post.data.status]}</span>
-    <time class="note-date" datetime={date} title={!publishedDate && post.data.updated ? '最后更新' : '首次发表'}>{date}</time>
-  </div>
-  {featured ? <p class="note-description">{post.data.description}</p> : <details class="note-summary"><summary aria-label={`展开或收起「${post.data.title}」摘要`}><Icon name="chevron" size={16}/></summary><p>{post.data.description}</p></details>}
+
+<article class:list={["note-item", { featured }]} data-note-slug={post.slug}>
+	<div class="note-row">
+		<div class="note-title">
+			{number !== undefined && (
+				<span class="list-number" aria-hidden="true">
+					{String(number).padStart(2, "0")}
+				</span>
+			)}
+			<h3>
+				<a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+			</h3>
+		</div>
+		{topic ? (
+			<a class="note-topic" href={`/topics/${topic.slug}/`}>
+				{topic.title}
+			</a>
+		) : (
+			<span class="note-topic">学习笔记</span>
+		)}
+		<span class:list={["status", post.data.status]}>
+			{statusLabels[post.data.status]}
+		</span>
+		<time
+			class="note-date"
+			datetime={date}
+			title={!publishedDate && post.data.updated ? "最后更新" : "首次发表"}
+		>
+			{date}
+		</time>
+	</div>
+	{featured ? (
+		<p class="note-description">{post.data.description}</p>
+	) : (
+		<details class="note-summary">
+			<summary aria-label={`展开或收起「${post.data.title}」摘要`}>
+				<Icon name="chevron" size={16} />
+			</summary>
+			<p>{post.data.description}</p>
+		</details>
+	)}
 </article>

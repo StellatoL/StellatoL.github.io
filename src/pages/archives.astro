@@ -1,13 +1,28 @@
 ---
 import Layout from "@layouts/Layout.astro";
 ---
-<Layout title="文章归档" description="文章归档已移至统一的时间归档入口。" section="知识库" canonical="/archive/" noindex>
-  <header class="page-header"><span class="eyebrow">ARCHIVE</span><h1>文章归档</h1><p>所有公开文章已集中到时间归档，旧分类和标签仍然保留。</p></header>
-  <div class="panel empty-state"><a class="button button-primary" href="/archive/" id="archive-destination">进入时间归档 →</a></div>
+
+<Layout
+	title="文章归档"
+	description="文章归档已移至统一的时间归档入口。"
+	section="知识库"
+	canonical="/archive/"
+	noindex
+>
+	<header class="page-header">
+		<h1>文章归档</h1>
+		<p>所有公开文章已集中到时间归档，旧分类和标签仍然保留。</p>
+	</header>
+	<div class="panel empty-state">
+		<a class="button button-primary" href="/archive/" id="archive-destination">
+			进入时间归档 →
+		</a>
+	</div>
 </Layout>
+
 <script>
-  const destination = `/archive/${window.location.search}${window.location.hash}`;
-  const link = document.getElementById("archive-destination");
-  if (link instanceof HTMLAnchorElement) link.href = destination;
-  window.location.replace(destination);
+	const destination = `/archive/${window.location.search}${window.location.hash}`;
+	const link = document.getElementById("archive-destination");
+	if (link instanceof HTMLAnchorElement) link.href = destination;
+	window.location.replace(destination);
 </script>

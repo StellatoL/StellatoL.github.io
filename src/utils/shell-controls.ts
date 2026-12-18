@@ -72,11 +72,31 @@ export function initializeShellControls() {
 	closeDesktopMenu();
 
 	const dialog = document.querySelector<HTMLDialogElement>("#search-dialog");
+	const dialogPanel = dialog?.querySelector<HTMLElement>(
+		'[data-search-panel="dialog"]',
+	);
 	let previousFocus: HTMLElement | null = null;
+	let searchLoader: Promise<void> | undefined;
+
+	function ensureDialogSearchMounted() {
+		if (
+			!dialogPanel ||
+			dialogPanel.dataset.searchReady === "true" ||
+			searchLoader
+		)
+			return;
+		searchLoader = import("./search-ui")
+			.then(({ mountSearchPanel }) => {
+				mountSearchPanel(dialogPanel);
+			})
+			.catch(() => {
+				searchLoader = undefined;
+			});
+	}
+
 	function openSearch(trigger?: HTMLElement): boolean {
 		if (!dialog || typeof dialog.showModal !== "function") return false;
-		// Before hydration, the normal link remains a working search-page fallback.
-		if (dialog.querySelector("astro-island[ssr]")) return false;
+		ensureDialogSearchMounted();
 		if (!dialog.open) {
 			const active =
 				trigger ??
@@ -181,4 +201,5 @@ export function initializeShellControls() {
 			event.preventDefault();
 		}
 	});
+	document.documentElement.dataset.shellReady = "true";
 }

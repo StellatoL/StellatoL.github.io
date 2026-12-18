@@ -512,7 +512,9 @@ try {
 		async () => {
 			await viewport(1024);
 			await visit("/");
-			await cdp.waitFor('!document.querySelector("astro-island[ssr]")');
+			await cdp.waitFor(
+				'document.documentElement.dataset.shellReady === "true"',
+			);
 			await cdp.evaluate(
 				'document.querySelector("[data-search-open]").focus()',
 			);
@@ -583,7 +585,9 @@ try {
 		"search page submits real queries and browser Back restores the page",
 		async () => {
 			await visit("/search/");
-			await cdp.waitFor('!document.querySelector("astro-island[ssr]")');
+			await cdp.waitFor(
+				'Boolean(document.querySelector(\'[data-search-panel="page"][data-search-ready="true"]\'))',
+			);
 			await fill("#page-search-input", "Markdown");
 			await cdp.waitFor(
 				`Boolean(document.querySelector('#page-search-results a[href*="/posts/markdown/"]'))`,
@@ -613,7 +617,9 @@ try {
 		"real search combines topic, publication status and content kind filters",
 		async () => {
 			await visit("/search/");
-			await cdp.waitFor('!document.querySelector("astro-island[ssr]")');
+			await cdp.waitFor(
+				'Boolean(document.querySelector(\'[data-search-panel="page"][data-search-ready="true"]\'))',
+			);
 			await fill("#page-search-input", "电路");
 			await cdp.waitFor(
 				`Boolean(document.querySelector('#page-search-results a[href*="/posts/dian-lu-bi-ji/"]'))`,
@@ -653,7 +659,9 @@ try {
 		async () => {
 			expectedFailure = true;
 			await visit("/search/");
-			await cdp.waitFor('!document.querySelector("astro-island[ssr]")');
+			await cdp.waitFor(
+				'Boolean(document.querySelector(\'[data-search-panel="page"][data-search-ready="true"]\'))',
+			);
 			cdp.on("Fetch.requestPaused", (event) => {
 				cdp
 					.send("Fetch.failRequest", {

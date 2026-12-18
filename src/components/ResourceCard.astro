@@ -1,15 +1,49 @@
-﻿---
+---
 import type { KnowledgeResource } from "../utils/content-utils";
 import Icon from "./Icon.astro";
-interface Props { resource: KnowledgeResource; }
+
+interface Props {
+	resource: KnowledgeResource;
+}
+
 const { resource } = Astro.props;
-const filename = resource.path.split('/').at(-1);
+const filename = resource.path.split("/").at(-1);
 ---
+
 <article class="resource-card">
-  <div class="resource-heading"><span class="resource-icon"><Icon name="file" size={20}/></span><span class="eyebrow">PDF · {(resource.bytes/1000000).toFixed(1)} MB</span></div>
-  <h2>{resource.title}</h2><p>{resource.description}</p>
-  <p class="small muted resource-filename">文件：{filename}</p>
-  {resource.updated && <p class="small muted">资料更新：<time datetime={resource.updated}>{resource.updated}</time></p>}
-  <div class="resource-actions"><a class="button small-button" href={resource.path} target="_blank" rel="noopener">打开 PDF <Icon name="external" size={15}/><span class="sr-only">（新窗口）</span></a><a class="button small-button" href={resource.path} download>下载 <Icon name="download" size={16}/></a></div>
-  {resource.noteSlug && <a class="resource-guide text-link" href={`/posts/${resource.noteSlug}/`}>阅读课程导读 <Icon name="arrow" size={16}/></a>}
+	<div class="resource-heading">
+		<span class="resource-icon">
+			<Icon name="file" size={20} />
+		</span>
+		<span class="eyebrow">
+			PDF · {(resource.bytes / 1000000).toFixed(1)} MB
+		</span>
+	</div>
+	<h2>{resource.title}</h2>
+	<p>{resource.description}</p>
+	<p class="small muted resource-filename">文件：{filename}</p>
+	{resource.updated && (
+		<p class="small muted">
+			资料更新：<time datetime={resource.updated}>{resource.updated}</time>
+		</p>
+	)}
+	<div class="resource-actions">
+		<a
+			class="button small-button"
+			href={resource.path}
+			target="_blank"
+			rel="noopener"
+		>
+			打开 PDF <Icon name="external" size={15} />
+			<span class="sr-only">（新窗口）</span>
+		</a>
+		<a class="button small-button" href={resource.path} download>
+			下载 <Icon name="download" size={16} />
+		</a>
+	</div>
+	{resource.noteSlug && (
+		<a class="resource-guide text-link" href={`/posts/${resource.noteSlug}/`}>
+			阅读课程导读 <Icon name="arrow" size={16} />
+		</a>
+	)}
 </article>
