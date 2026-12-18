@@ -7,18 +7,18 @@ const { topics } = await getKnowledge();
 ---
 
 <Layout
-	title="学习专题"
-	description="从六个专题进入课程资料和学习笔记，按建议顺序继续阅读。"
-	section="学习专题"
+	title="专栏合集"
+	description="按主题归类的技术与笔记合集，方便按系列连续阅读。"
+	section="合集"
 >
 	<section class="surface-card" aria-labelledby="topics-heading">
 		<header class="page-header">
-			<h1 class="accent-title">学习专题</h1>
-			<p>六个学习方向，按建议顺序阅读笔记，查阅相关课程资料。</p>
+			<h1 class="accent-title">专栏合集</h1>
+			<p>将零散的博客文章与 Obsidian 笔记按领域整理成系列合集，适合系统回看。</p>
 		</header>
 		<div class="section-heading">
-			<h2 id="topics-heading" class="accent-heading">选择一个学习方向</h2>
-			<span class="small muted">{topics.length} 个专题</span>
+			<h2 id="topics-heading" class="accent-heading">全部合集</h2>
+			<span class="small muted">{topics.length} 个合集</span>
 		</div>
 		<div class="topic-grid">
 			{topics.map((topic, index) => (
@@ -28,11 +28,11 @@ const { topics } = await getKnowledge();
 	</section>
 
 	<aside class="surface-card topic-overview">
-		<h2 class="accent-heading">如何选择起点</h2>
+		<h2 class="accent-heading">想看文章之间的连接？</h2>
 		<p>
-			初次阅读可从数学与物理、C语言基础开始；带着具体问题时，可以直接打开对应笔记。路径顺序是阅读建议，未完成的笔记会明确标注状态。
+			除了按合集顺序浏览，你也可以在星空图谱中直接查看所有文章之间的双链与标签网络。
 		</p>
-		<a class="text-link" href="/notes/">按状态浏览全部笔记 →</a>
+		<a class="text-link" href="/notes/">打开星空图谱 →</a>
 	</aside>
 </Layout>
 
@@ -42,7 +42,7 @@ const { topics } = await getKnowledge();
 		margin: 0 0 0.75rem;
 	}
 	.topic-overview p {
-		color: var(--muted);
+		color: var(--text-secondary);
 		line-height: 1.8;
 		margin-bottom: 1rem;
 	}

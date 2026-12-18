@@ -4,39 +4,125 @@ import Icon from "./Icon.astro";
 const current = Astro.url.pathname;
 const navigation = [
 	{ name: "首页", url: "/" },
-	{ name: "知识库", url: "/notes/" },
-	{ name: "专题", url: "/topics/" },
-	{ name: "资源", url: "/resources/" },
+	{ name: "图谱", url: "/notes/" },
+	{ name: "归档", url: "/archive/" },
+	{ name: "资料", url: "/resources/" },
 	{ name: "关于", url: "/about/" },
 ];
 const active = (url: string) =>
 	url === "/" ? current === "/" : current.startsWith(url);
 ---
+
 <header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="/" aria-label="Stellato 的星空，首页">
-      <span class="brand-mark"><Icon name="star" size={22}/></span>
-      <span class="brand-name">Stellato<span class="brand-name-tail"> 的星空</span></span>
-    </a>
-    <nav class="desktop-nav" aria-label="主导航">
-      {navigation.map(item => <a href={item.url} aria-current={active(item.url) ? 'page' : undefined}>{item.name}</a>)}
-    </nav>
-    <div class="header-actions">
-      <a class="search-trigger" href="/search/" data-search-open aria-label="搜索笔记和资源导读" aria-haspopup="dialog" aria-controls="search-dialog">
-        <Icon name="search" size={18}/><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
-      </a>
-      <label class="theme-control">
-        <Icon name="sun" size={18}/><span class="sr-only">外观模式</span>
-        <select id="theme-select" aria-label="外观模式"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
-      </label>
-      <details class="mobile-nav" data-mobile-nav>
-        <summary aria-label="站点导航" aria-controls="mobile-navigation"><Icon name="menu" size={22}/></summary>
-        <nav id="mobile-navigation" aria-label="移动导航">
-          {navigation.map(item => <a href={item.url} aria-current={active(item.url) ? 'page' : undefined}>{item.name}</a>)}
-          <a href="/archive/" aria-current={active('/archive/') ? 'page' : undefined}>归档</a>
-          <a href="/tags/" aria-current={active('/tags/') ? 'page' : undefined}>标签</a>
-        </nav>
-      </details>
-    </div>
-  </div>
+	<div class="header-inner">
+		<a class="site-brand" href="/" aria-label="Stellato 的星空，首页">
+			<span class="brand-mark"><Icon name="star" size={20} /></span>
+			<span class="brand-name">Stellato<span class="brand-name-tail"> 的星空</span></span>
+		</a>
+		<nav class="desktop-nav" aria-label="主导航">
+			{navigation.map((item) => (
+				<a
+					href={item.url}
+					aria-current={active(item.url) ? "page" : undefined}
+				>
+					{item.name}
+				</a>
+			))}
+		</nav>
+		<div class="header-actions">
+			<a
+				class="search-trigger"
+				href="/search/"
+				data-search-open
+				aria-label="搜索文章与笔记"
+				aria-haspopup="dialog"
+				aria-controls="search-dialog"
+			>
+				<Icon name="search" size={16} />
+				<span class="search-trigger-label">搜索</span>
+				<kbd aria-hidden="true">⌘K</kbd>
+			</a>
+
+			<div class="theme-switcher" data-theme-switcher>
+				<button
+					type="button"
+					class="theme-trigger"
+					data-theme-toggle
+					aria-haspopup="menu"
+					aria-expanded="false"
+					aria-controls="theme-menu"
+					aria-label="切换外观模式"
+					title="切换外观模式"
+				>
+					<span class="theme-icon" data-theme-icon="light"><Icon name="sun" size={18} /></span>
+					<span class="theme-icon" data-theme-icon="dark"><Icon name="moon" size={18} /></span>
+					<span class="theme-icon" data-theme-icon="auto"><Icon name="monitor" size={18} /></span>
+				</button>
+				<div
+					id="theme-menu"
+					class="theme-popover"
+					role="menu"
+					aria-label="外观模式"
+					data-theme-menu
+					hidden
+				>
+					<button
+						type="button"
+						class="theme-option"
+						role="menuitemradio"
+						aria-checked="false"
+						data-theme-option="light"
+					>
+						<Icon name="sun" size={16} />
+						<span>浅色模式</span>
+						<span class="theme-check"><Icon name="check" size={14} /></span>
+					</button>
+					<button
+						type="button"
+						class="theme-option"
+						role="menuitemradio"
+						aria-checked="false"
+						data-theme-option="dark"
+					>
+						<Icon name="moon" size={16} />
+						<span>深色模式</span>
+						<span class="theme-check"><Icon name="check" size={14} /></span>
+					</button>
+					<button
+						type="button"
+						class="theme-option"
+						role="menuitemradio"
+						aria-checked="true"
+						data-theme-option="auto"
+					>
+						<Icon name="monitor" size={16} />
+						<span>跟随系统</span>
+						<span class="theme-check"><Icon name="check" size={14} /></span>
+					</button>
+				</div>
+			</div>
+
+			<details class="mobile-nav" data-mobile-nav>
+				<summary aria-label="站点导航" aria-controls="mobile-navigation">
+					<Icon name="menu" size={20} />
+				</summary>
+				<nav id="mobile-navigation" aria-label="移动导航">
+					{navigation.map((item) => (
+						<a
+							href={item.url}
+							aria-current={active(item.url) ? "page" : undefined}
+						>
+							{item.name}
+						</a>
+					))}
+					<a href="/topics/" aria-current={active("/topics/") ? "page" : undefined}>
+						专栏合集
+					</a>
+					<a href="/tags/" aria-current={active("/tags/") ? "page" : undefined}>
+						标签
+					</a>
+				</nav>
+			</details>
+		</div>
+	</div>
 </header>

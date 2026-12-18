@@ -108,10 +108,18 @@ try {
 			Buffer.from(result.data, "base64"),
 		);
 	};
-	const select = async (selector, value) =>
-		cdp.evaluate(
-			`(() => { const input = document.querySelector(${JSON.stringify(selector)}); if (!input) throw new Error('Missing control: ' + ${JSON.stringify(selector)}); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new Event('change', {bubbles: true})); })()`,
-		);
+	const chooseTheme = async (mode) => {
+		await cdp.waitFor('document.documentElement.dataset.shellReady === "true"');
+		await cdp.evaluate(`(() => {
+			const toggle = document.querySelector('[data-theme-toggle]');
+			const menu = document.querySelector('[data-theme-menu]');
+			if (!toggle || !menu) throw new Error('Missing custom theme switcher');
+			if (menu.hidden) toggle.click();
+			const opt = menu.querySelector('[data-theme-option="' + ${JSON.stringify(mode)} + '"]');
+			if (!opt) throw new Error('Missing theme option: ' + ${JSON.stringify(mode)});
+			opt.click();
+		})()`);
+	};
 	const fill = async (selector, value) => {
 		await cdp.evaluate(
 			`(() => { const input = document.querySelector(${JSON.stringify(selector)}); input.focus(); input.value = ''; input.dispatchEvent(new Event('input', {bubbles: true})); })()`,
@@ -172,7 +180,7 @@ try {
 		assert.deepEqual(issues, []);
 	});
 	await check(
-		"homepage uses floating cards with desktop sidebar, real topic counts and six recent entries",
+		"homepage uses personal tech blog feed with desktop sidebar, real collection counts and cards",
 		async () => {
 			const content = await checkContent(repo);
 			const publicPosts = [...content.posts.values()].filter(
@@ -187,7 +195,7 @@ try {
 				const home = await cdp.evaluate(`(() => {
 					const sidebarRect = document.querySelector('.site-sidebar')?.getBoundingClientRect();
 					const mainRect = document.querySelector('main').getBoundingClientRect();
-					const blocks = [...document.querySelectorAll('main > .home-hero, main > .home-section')].map(element => {
+					const blocks = [...document.querySelectorAll('main > .home-hero, main > .home-feed-section')].map(element => {
 						const rect = element.getBoundingClientRect();
 						return {left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom};
 					});
@@ -196,7 +204,7 @@ try {
 						sidebarVisible: Boolean(sidebarRect && sidebarRect.width > 100 && sidebarRect.right <= mainRect.left + 1),
 						headerHeight: document.querySelector('.site-header').getBoundingClientRect().height,
 						searchCount: Number(document.querySelector('.home-search').textContent.match(/[0-9]+/)?.[0]),
-						topics: [...document.querySelectorAll('.topic-grid .topic-card')].map(link => ({slug: link.pathname.split('/')[2], count: Number.parseInt(link.querySelector('.topic-count').textContent, 10), left: Math.round(link.getBoundingClientRect().left)})),
+						topics: [...document.querySelectorAll('.sidebar-topic-list a')].map(link => ({slug: link.pathname.split('/')[2], count: Number.parseInt(link.querySelector('.count-pill').textContent, 10)})),
 						featured: [...document.querySelectorAll('[aria-labelledby="featured-title"] [data-note-slug]')].map(note => note.dataset.noteSlug),
 						recent: [...document.querySelectorAll('[aria-labelledby="recent-title"] [data-note-slug]')].map(note => note.dataset.noteSlug)
 					};
@@ -208,22 +216,15 @@ try {
 						topic.count,
 						publicPosts.filter((post) => post.data.topics.includes(topic.slug))
 							.length,
-						`${topic.slug}: homepage count must use public source entries`,
+						`${topic.slug}: sidebar collection count must use public source entries`,
 					);
-				assert.equal(
-					new Set(home.topics.map((topic) => topic.left)).size,
-					width === 375 ? 2 : 3,
-				);
 				assert.equal(home.featured.length, Math.min(featured.length, 3));
 				assert.ok(
 					home.featured.every((slug) =>
 						featured.some((post) => post.slug === slug),
 					),
 				);
-				assert.equal(
-					new Set(home.recent).size,
-					Math.min(publicPosts.length, 6),
-				);
+				assert.ok(home.recent.length >= 6);
 				assert.ok(
 					Math.abs(home.headerHeight - 56) <= 1,
 					"header height is 56px",
@@ -251,28 +252,42 @@ try {
 		},
 	);
 	await check(
-		"note summaries expand and collapse with the keyboard",
+		"Obsidian knowledge graph renders interactively on /notes/ and locally on articles",
 		async () => {
-			await viewport(375);
+			await viewport(1440);
 			await visit("/notes/");
+			await cdp.waitFor(
+				'document.querySelector("[data-knowledge-graph]")?.dataset.graphMounted === "true"',
+			);
+			const globalGraph = await cdp.evaluate(`(() => {
+				const canvas = document.querySelector("[data-graph-canvas]");
+				const rect = canvas.getBoundingClientRect();
+				const stats = document.querySelector("[data-graph-stats]")?.textContent || "";
+				return { width: rect.width, height: rect.height, stats };
+			})()`);
+			assert.ok(globalGraph.width > 300 && globalGraph.height >= 360);
+			assert.match(globalGraph.stats, /20 篇文章/);
 			await cdp.evaluate(
-				'document.querySelector(".note-summary summary").focus()',
+				'document.querySelector("[data-graph-toggle-tags]").click()',
 			);
 			assert.equal(
-				await cdp.evaluate('document.querySelector(".note-summary").open'),
-				false,
-			);
-			await cdp.key("Enter");
-			assert.ok(
 				await cdp.evaluate(
-					'document.querySelector(".note-summary").open && document.querySelector(".note-summary p").getBoundingClientRect().height > 0 && document.querySelector(".note-summary p").textContent.trim().length > 0',
+					'document.querySelector("[data-graph-toggle-tags]").getAttribute("aria-pressed")',
 				),
+				"false",
 			);
-			await cdp.key("Enter");
-			assert.equal(
-				await cdp.evaluate('document.querySelector(".note-summary").open'),
-				false,
+			await cdp.evaluate(
+				'document.querySelector("[data-graph-toggle-tags]").click()',
 			);
+			await visit("/posts/markdown/");
+			await cdp.waitFor(
+				'document.querySelector("[data-knowledge-graph]")?.dataset.graphMounted === "true"',
+			);
+			const localRect = await cdp.evaluate(`(() => {
+				const rect = document.querySelector("[data-graph-canvas]").getBoundingClientRect();
+				return { width: rect.width, height: rect.height };
+			})()`);
+			assert.ok(localRect.width > 240 && localRect.height >= 230);
 		},
 	);
 	await check(
@@ -281,10 +296,10 @@ try {
 			await viewport(1440);
 			await visit("/");
 			for (const mode of ["light", "dark", "auto"]) {
-				await select("#theme-select", mode);
+				await chooseTheme(mode);
 				await visit("/notes/");
 				assert.equal(
-					await cdp.evaluate('document.querySelector("#theme-select").value'),
+					await cdp.evaluate("document.documentElement.dataset.themePref"),
 					mode,
 				);
 				if (mode !== "auto")
@@ -293,7 +308,7 @@ try {
 						mode,
 					);
 			}
-			await select("#theme-select", "dark");
+			await chooseTheme("dark");
 			await screenshot("notes-dark-1440");
 			for (const width of [1440, 375]) {
 				await viewport(width);
@@ -308,7 +323,7 @@ try {
 					);
 				}
 			}
-			await select("#theme-select", "auto");
+			await chooseTheme("auto");
 			try {
 				for (const mode of ["dark", "light"]) {
 					await cdp.send("Emulation.setEmulatedMedia", {
@@ -318,7 +333,7 @@ try {
 						`document.documentElement.dataset.theme === ${JSON.stringify(mode)}`,
 					);
 				}
-				await select("#theme-select", "dark");
+				await chooseTheme("dark");
 				assert.equal(
 					await cdp.evaluate("document.documentElement.dataset.theme"),
 					"dark",
@@ -326,7 +341,7 @@ try {
 				);
 			} finally {
 				await cdp.send("Emulation.setEmulatedMedia", { features: [] });
-				await select("#theme-select", "auto");
+				await chooseTheme("auto");
 			}
 			await viewport(1440);
 		},
@@ -578,7 +593,10 @@ try {
 				),
 				"dialog restores opener focus",
 			);
-			await select("#theme-select", "dark");
+			await chooseTheme("dark");
+			await cdp.evaluate(
+				'document.querySelector("[data-search-open]").focus()',
+			);
 			await cdp.key("Enter");
 			await cdp.waitFor('document.querySelector("#search-dialog").open');
 			await screenshot("search-dark-1024");
@@ -586,7 +604,7 @@ try {
 			await cdp.waitFor(
 				'!document.querySelector("#search-dialog").open && document.activeElement.matches("[data-search-open]")',
 			);
-			await select("#theme-select", "auto");
+			await chooseTheme("auto");
 		},
 	);
 	await check(

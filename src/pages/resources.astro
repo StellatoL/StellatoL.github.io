@@ -25,13 +25,13 @@ if (ungrouped.length) {
 ---
 
 <Layout
-	title="课程资源"
-	description="按专题查看课程 PDF、文件大小和配套阅读导引。"
-	section="课程资源"
+	title="公开资料"
+	description="博客配套的 PDF 附件、文件校验与对应导读文章。"
+	section="资料"
 >
 	<header class="surface-card page-header-card">
-		<h1 class="accent-title">课程资源</h1>
-		<p>{resources.length} 份公开课程资料。先读导引，再按需打开或下载 PDF。</p>
+		<h1 class="accent-title">公开资料</h1>
+		<p>收录 {resources.length} 份与笔记配套的公开 PDF 资料，可直接在线浏览或下载校验。</p>
 	</header>
 
 	{groups.map((group) => (
@@ -67,8 +67,8 @@ if (ungrouped.length) {
 	{resources.length === 0 && (
 		<div class="surface-card empty-state">
 			<h2>暂时没有公开资料</h2>
-			<p>可以先从专题进入现有笔记。</p>
-			<a href="/topics/" class="text-link">浏览学习专题 →</a>
+			<p>可以先浏览文章归档或星空图谱。</p>
+			<a href="/notes/" class="text-link">浏览星空图谱 →</a>
 		</div>
 	)}
 </Layout>

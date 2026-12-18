@@ -44,11 +44,16 @@ export function initializeTableOfContents() {
 	);
 	let pendingLink: HTMLAnchorElement | null = null;
 
+	const closeDialog = () => {
+		launcher?.setAttribute("aria-expanded", "false");
+		if (dialog?.open) dialog.close();
+	};
+
 	const syncLayout = () => {
 		toc.open = wide.matches;
 		toc.hidden = canEnhance && mobile.matches;
 		if (launcher) launcher.hidden = !canEnhance || !mobile.matches;
-		if (!mobile.matches && dialog?.open) dialog.close();
+		if (!mobile.matches && dialog?.open) closeDialog();
 	};
 
 	if (canEnhance && launcher && dialog && dialogLinks && closeButton) {
@@ -67,10 +72,10 @@ export function initializeTableOfContents() {
 				launcher.hidden = true;
 			}
 		});
-		closeButton.addEventListener("click", () => dialog.close());
+		closeButton.addEventListener("click", closeDialog);
 		dialog.addEventListener("cancel", (event) => {
 			event.preventDefault();
-			dialog.close();
+			closeDialog();
 		});
 		dialog.addEventListener("close", () => {
 			launcher.setAttribute("aria-expanded", "false");
@@ -106,12 +111,12 @@ export function initializeTableOfContents() {
 			if (!link || !headingFor(link)) return;
 			event.preventDefault();
 			pendingLink = link;
-			dialog.close();
+			closeDialog();
 		});
 		dialog.addEventListener("keydown", (event) => {
 			if (event.key === "Escape") {
 				event.preventDefault();
-				dialog.close();
+				closeDialog();
 				return;
 			}
 			if (event.key !== "Tab") return;
@@ -147,7 +152,7 @@ export function initializeTableOfContents() {
 				event.clientY < bounds.top ||
 				event.clientY > bounds.bottom
 			)
-				dialog.close();
+				closeDialog();
 		});
 	}
 

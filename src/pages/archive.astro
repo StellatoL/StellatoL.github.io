@@ -27,70 +27,70 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 
 <Layout
 	title="时间归档"
-	description="按发表年份查看全部公开笔记，也可按标签和分类查找旧文章。"
-	section="知识库"
+	description="按发布时间浏览全部博客文章，支持按分类和标签快速筛选。"
+	section="归档"
 	canonical="/archive/"
 >
 	<section class="surface-card" data-filter-list="archive" aria-label="文章归档">
 		<header class="page-header">
 			<h1 class="accent-title">时间归档</h1>
-			<p>按最初发表的年份归档。旧分类与标签仍然可以使用，也可以回到专题继续阅读。</p>
+			<p>共 {posts.length} 篇文章，按最初发布年份记录成长轨迹。</p>
 		</header>
 
-		<form class="filters panel" data-filter-form action="/archive/" method="get">
-			<fieldset class="filter-group" disabled>
-				<legend>分类</legend>
-				<div class="filter-options">
-					{categories.map((category) => (
-						<label class="filter-chip">
-							<input type="checkbox" name="category" value={category} />
-							<span>{category}</span>
-						</label>
-					))}
-					{hasUncategorized && (
-						<label class="filter-chip">
-							<input type="checkbox" name="uncategorized" value="true" />
-							<span>未分类</span>
-						</label>
-					)}
-				</div>
-			</fieldset>
-			<fieldset class="filter-group" disabled>
-				<legend>标签</legend>
-				<div class="filter-options">
-					{tags.map((tag) => (
-						<label class="filter-chip">
-							<input type="checkbox" name="tag" value={tag} />
-							<span>{tag}</span>
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<noscript>
-				<p class="small muted">
-					当前按年份显示全部文章，可使用浏览器页面查找定位内容。
-				</p>
-			</noscript>
-		</form>
-
-		<div class="section-heading">
-			<div>
-				<h2 class="accent-heading">全部归档</h2>
-				<p class="small muted" data-filter-summary>显示全部笔记</p>
-			</div>
-			<div class="filter-results">
+		<details class="archive-filter-drawer" data-archive-drawer>
+			<summary class="archive-filter-summary">
+				<span>按分类与标签筛选</span>
 				<span class="small muted" data-result-count aria-live="polite">
 					{posts.length} / {posts.length} 篇
 				</span>
-				<button
-					type="button"
-					class="text-link small"
-					data-clear-filters
-					hidden
-				>
-					清除筛选
-				</button>
-			</div>
+			</summary>
+			<form class="filters compact-filters" data-filter-form action="/archive/" method="get">
+				<fieldset class="filter-group" disabled>
+					<legend>分类</legend>
+					<div class="filter-options">
+						{categories.map((category) => (
+							<label class="filter-chip">
+								<input type="checkbox" name="category" value={category} />
+								<span>{category}</span>
+							</label>
+						))}
+						{hasUncategorized && (
+							<label class="filter-chip">
+								<input type="checkbox" name="uncategorized" value="true" />
+								<span>未分类</span>
+							</label>
+						)}
+					</div>
+				</fieldset>
+				<fieldset class="filter-group" disabled>
+					<legend>标签</legend>
+					<div class="filter-options">
+						{tags.map((tag) => (
+							<label class="filter-chip">
+								<input type="checkbox" name="tag" value={tag} />
+								<span>#{tag}</span>
+							</label>
+						))}
+					</div>
+				</fieldset>
+				<noscript>
+					<p class="small muted">
+						当前按年份显示全部文章，可使用浏览器页面查找定位内容。
+					</p>
+				</noscript>
+			</form>
+		</details>
+
+		<div class="archive-status-bar">
+			<p class="small muted" data-filter-summary>显示全部笔记</p>
+			<button
+				type="button"
+				class="text-link small"
+				data-clear-filters
+				hidden
+			>
+				清除筛选
+			</button>
 		</div>
 
 		{years.map((year) => {
@@ -103,11 +103,14 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 					data-list-group
 					aria-labelledby={`year-${year}`}
 				>
-					<h2 id={`year-${year}`} class="archive-year-heading">
-						{year}
-						<span class="small muted"> / {yearPosts.length} 篇</span>
-					</h2>
-					<div class="notes-list panel">
+					<div class="archive-year-head">
+						<h2 id={`year-${year}`} class="archive-year-heading">
+							{year}
+						</h2>
+						<span class="archive-year-line" aria-hidden="true" />
+						<span class="count-pill">{yearPosts.length} 篇</span>
+					</div>
+					<div class="timeline-list">
 						{yearPosts.map((post) => (
 							<div
 								class="archive-entry"
@@ -139,28 +142,73 @@ const hasUncategorized = posts.some((post) => !post.data.category?.trim());
 	const root = document.querySelector<HTMLElement>(
 		'[data-filter-list="archive"]',
 	);
-	if (root) mountListFilters(root, ["tag", "category"]);
+	if (root) {
+		mountListFilters(root, ["tag", "category"]);
+		const params = new URLSearchParams(window.location.search);
+		if (params.has("tag") || params.has("category") || params.has("uncategorized")) {
+			const drawer = root.querySelector<HTMLDetailsElement>("[data-archive-drawer]");
+			if (drawer) drawer.open = true;
+		}
+	}
 </script>
 
 <style>
-	.filter-results {
+	.archive-filter-drawer {
+		margin-bottom: 18px;
+		padding: 14px 16px;
+		border-radius: 12px;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border-subtle);
+	}
+	.archive-filter-summary {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--text-primary);
+		list-style: none;
 	}
-	.section-heading p {
-		margin: 0.4rem 0 0;
+	.archive-filter-summary::-webkit-details-marker {
+		display: none;
+	}
+	.archive-filter-drawer[open] .archive-filter-summary {
+		margin-bottom: 14px;
+		padding-bottom: 10px;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+	.archive-status-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 16px;
+		min-height: 28px;
 	}
 	.archive-year {
-		margin-bottom: 2rem;
+		margin-bottom: 28px;
 	}
 	.archive-year:last-of-type {
 		margin-bottom: 0;
 	}
+	.archive-year-head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 12px;
+	}
 	.archive-year-heading {
-		font-size: 1.15rem;
-		margin: 0 0 0.75rem;
+		font-size: 22px;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.archive-year-line {
+		flex: 1;
+		height: 1px;
+		background: var(--border-subtle);
 	}
 	[hidden] {
 		display: none !important;

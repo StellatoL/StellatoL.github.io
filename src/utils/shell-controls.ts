@@ -5,8 +5,18 @@ function normalizeTheme(value: string | null): ThemePreference {
 }
 
 export function initializeShellControls() {
-	const themeSelect =
-		document.querySelector<HTMLSelectElement>("#theme-select");
+	const themeSwitcher = document.querySelector<HTMLElement>(
+		"[data-theme-switcher]",
+	);
+	const themeToggle = themeSwitcher?.querySelector<HTMLButtonElement>(
+		"[data-theme-toggle]",
+	);
+	const themeMenu =
+		themeSwitcher?.querySelector<HTMLElement>("[data-theme-menu]");
+	const themeOptions = Array.from(
+		themeSwitcher?.querySelectorAll<HTMLButtonElement>("[data-theme-option]") ??
+			[],
+	);
 	const systemTheme = matchMedia("(prefers-color-scheme:dark)");
 	let preference: ThemePreference = "auto";
 	try {
@@ -14,25 +24,104 @@ export function initializeShellControls() {
 	} catch {
 		// The controls still work for this page when storage is unavailable.
 	}
+
 	function applyTheme() {
-		if (themeSelect) themeSelect.value = preference;
 		const dark =
 			preference === "dark" || (preference === "auto" && systemTheme.matches);
 		document.documentElement.classList.toggle("dark", dark);
 		document.documentElement.dataset.theme = dark ? "dark" : "light";
+		document.documentElement.dataset.themePref = preference;
 		document
 			.querySelector('meta[name="theme-color"]')
 			?.setAttribute("content", dark ? "#152022" : "#eef6f7");
-	}
-	themeSelect?.addEventListener("change", () => {
-		preference = normalizeTheme(themeSelect.value);
-		try {
-			localStorage.setItem("theme", preference);
-		} catch {
-			// Keep the user's selection in memory for system theme changes.
+		for (const option of themeOptions) {
+			const selected = option.dataset.themeOption === preference;
+			option.setAttribute("aria-checked", String(selected));
+			option.classList.toggle("is-active", selected);
 		}
-		applyTheme();
+		if (themeToggle) {
+			const labels: Record<ThemePreference, string> = {
+				light: "外观模式：浅色（点击切换）",
+				dark: "外观模式：深色（点击切换）",
+				auto: "外观模式：跟随系统（点击切换）",
+			};
+			themeToggle.setAttribute("aria-label", labels[preference]);
+			themeToggle.title = labels[preference];
+		}
+	}
+
+	function closeThemeMenu(restoreFocus = false) {
+		if (!themeMenu || themeMenu.hidden) return;
+		themeMenu.hidden = true;
+		themeToggle?.setAttribute("aria-expanded", "false");
+		if (restoreFocus) themeToggle?.focus();
+	}
+
+	function openThemeMenu(focusSelected = false) {
+		if (!themeMenu) return;
+		closeMobileNav();
+		themeMenu.hidden = false;
+		themeToggle?.setAttribute("aria-expanded", "true");
+		if (focusSelected) {
+			const activeOption =
+				themeOptions.find(
+					(option) => option.dataset.themeOption === preference,
+				) ?? themeOptions[0];
+			activeOption?.focus();
+		}
+	}
+
+	themeToggle?.addEventListener("click", (event) => {
+		event.stopPropagation();
+		if (themeMenu?.hidden) {
+			openThemeMenu(false);
+		} else {
+			closeThemeMenu(false);
+		}
 	});
+
+	themeToggle?.addEventListener("keydown", (event) => {
+		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			event.preventDefault();
+			openThemeMenu(true);
+		}
+	});
+
+	themeMenu?.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") {
+			event.preventDefault();
+			closeThemeMenu(true);
+			return;
+		}
+		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			event.preventDefault();
+			const activeEl = document.activeElement;
+			const index =
+				activeEl instanceof HTMLButtonElement
+					? themeOptions.indexOf(activeEl)
+					: -1;
+			const delta = event.key === "ArrowDown" ? 1 : -1;
+			const next =
+				themeOptions[
+					(index + delta + themeOptions.length) % themeOptions.length
+				];
+			next?.focus();
+		}
+	});
+
+	for (const option of themeOptions) {
+		option.addEventListener("click", () => {
+			preference = normalizeTheme(option.dataset.themeOption ?? null);
+			try {
+				localStorage.setItem("theme", preference);
+			} catch {
+				// Keep the user's selection in memory for system theme changes.
+			}
+			applyTheme();
+			closeThemeMenu(true);
+		});
+	}
+
 	systemTheme.addEventListener("change", applyTheme);
 	window.addEventListener("storage", (event) => {
 		if (event.key !== "theme" && event.key !== null) return;
@@ -56,8 +145,9 @@ export function initializeShellControls() {
 		}
 	});
 	document.addEventListener("click", (event) => {
-		if (event.target instanceof Node && !mobileNav?.contains(event.target)) {
-			closeMobileNav();
+		if (event.target instanceof Node) {
+			if (!mobileNav?.contains(event.target)) closeMobileNav();
+			if (!themeSwitcher?.contains(event.target)) closeThemeMenu();
 		}
 	});
 	const desktopViewport = matchMedia("(min-width: 901px)");
@@ -112,6 +202,7 @@ export function initializeShellControls() {
 			}
 			previousFocus = opener ?? null;
 			closeMobileNav();
+			closeThemeMenu();
 		}
 		dialog.querySelector<HTMLInputElement>("#search-input")?.focus();
 		return true;
@@ -188,10 +279,17 @@ export function initializeShellControls() {
 	});
 	document.addEventListener("keydown", (event) => {
 		if (event.defaultPrevented) return;
-		if (event.key === "Escape" && mobileNav?.open) {
-			event.preventDefault();
-			closeMobileNav(true);
-			return;
+		if (event.key === "Escape") {
+			if (themeMenu && !themeMenu.hidden) {
+				event.preventDefault();
+				closeThemeMenu(true);
+				return;
+			}
+			if (mobileNav?.open) {
+				event.preventDefault();
+				closeMobileNav(true);
+				return;
+			}
 		}
 		if (
 			(event.ctrlKey || event.metaKey) &&

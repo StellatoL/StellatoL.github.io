@@ -36,11 +36,35 @@ export type KnowledgeResource = z.infer<typeof resourceSchema> & {
 	bytes: number;
 	sha256: string;
 };
+export type GraphNode = {
+	id: string;
+	type: "post" | "tag";
+	label: string;
+	url: string;
+	description?: string;
+	topic?: string;
+	topicTitle?: string;
+	category?: string;
+	tags?: string[];
+	date?: string;
+	degree: number;
+};
+export type GraphEdge = {
+	source: string;
+	target: string;
+	kind: "link" | "tag" | "topic";
+};
+export type KnowledgeGraph = {
+	nodes: GraphNode[];
+	edges: GraphEdge[];
+	topics: { slug: string; title: string; count: number }[];
+};
 export type Knowledge = {
 	posts: CollectionEntry<"posts">[];
 	topics: KnowledgeTopic[];
 	resources: KnowledgeResource[];
 	backlinks: Record<string, PostForList[]>;
+	graph: KnowledgeGraph;
 	deniedResourcePaths: ReadonlySet<string>;
 };
 
@@ -193,19 +217,105 @@ async function loadKnowledge(): Promise<Knowledge> {
 	const backlinks: Record<string, PostForList[]> = Object.fromEntries(
 		posts.map((post) => [post.slug, []]),
 	);
+	const topicTitleBySlug = new Map(
+		publicTopics.map((topic) => [topic.slug, topic.title]),
+	);
+	const graphEdges: GraphEdge[] = [];
+	const linkPairs = new Set<string>();
+	const tagCounts = new Map<string, number>();
+
 	for (const post of posts) {
 		for (const target of collectPostLinks(
 			post.body ?? "",
 			post.slug,
 			publicSlugs,
-		))
+		)) {
 			backlinks[target].push({ slug: post.slug, data: post.data });
+			const pair = [post.slug, target].sort().join("::");
+			if (post.slug !== target && !linkPairs.has(pair)) {
+				linkPairs.add(pair);
+				graphEdges.push({
+					source: post.slug,
+					target,
+					kind: "link",
+				});
+			}
+		}
+		for (const rawTag of post.data.tags) {
+			const tag = rawTag.trim();
+			if (!tag) continue;
+			tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+			graphEdges.push({
+				source: post.slug,
+				target: `tag:${tag}`,
+				kind: "tag",
+			});
+		}
 	}
+
+	// Connect sequential notes within each collection softly so pure-article mode stays cohesive.
+	for (const topic of publicTopics) {
+		for (let i = 0; i < topic.posts.length - 1; i++) {
+			const a = topic.posts[i].slug;
+			const b = topic.posts[i + 1].slug;
+			const pair = [a, b].sort().join("::");
+			if (a !== b && !linkPairs.has(pair)) {
+				linkPairs.add(pair);
+				graphEdges.push({ source: a, target: b, kind: "topic" });
+			}
+		}
+	}
+
+	const degree = new Map<string, number>();
+	for (const edge of graphEdges) {
+		degree.set(edge.source, (degree.get(edge.source) ?? 0) + 1);
+		degree.set(edge.target, (degree.get(edge.target) ?? 0) + 1);
+	}
+
+	const postNodes: GraphNode[] = posts.map((post) => {
+		const primaryTopic = post.data.topics[0] ?? "notes";
+		return {
+			id: post.slug,
+			type: "post",
+			label: post.data.title,
+			url: `/posts/${post.slug}/`,
+			description: post.data.description,
+			topic: primaryTopic,
+			topicTitle: topicTitleBySlug.get(primaryTopic) ?? "文章",
+			category: post.data.category || "",
+			tags: post.data.tags,
+			date: (post.data.updated ?? post.data.published)
+				.toISOString()
+				.slice(0, 10),
+			degree: degree.get(post.slug) ?? 0,
+		};
+	});
+	const tagNodes: GraphNode[] = [...tagCounts.entries()]
+		.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"))
+		.map(([tag, count]) => ({
+			id: `tag:${tag}`,
+			type: "tag",
+			label: `#${tag}`,
+			url: `/archive/?tag=${encodeURIComponent(tag)}`,
+			degree: count,
+		}));
+
+	const graph: KnowledgeGraph = {
+		nodes: [...postNodes, ...tagNodes],
+		edges: graphEdges,
+		topics: publicTopics.map((topic) => ({
+			slug: topic.slug,
+			title: topic.title,
+			count: topic.posts.length,
+		})),
+	};
+
 	return {
 		posts,
 		topics: publicTopics,
 		resources: publicResources,
 		backlinks,
+		graph,
 		deniedResourcePaths: resourcePolicy.deniedPaths,
 	};
 }

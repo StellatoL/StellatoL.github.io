@@ -1,57 +1,193 @@
 ---
 import { getEntry, render } from "astro:content";
+import Icon from "@components/Icon.astro";
 import Layout from "@layouts/Layout.astro";
+import { profileConfig } from "../config";
 
 const about = await getEntry("spec", "about");
 if (!about) throw new Error("Missing about page content");
 const { Content } = await render(about);
+const github = profileConfig.links[0];
 ---
 
 <Layout
-	title="关于本站"
-	description="关于 Stellato、本站的阅读方式与笔记整理状态。"
-	section="关于本站"
+	title="关于"
+	description="你好，我是 Stellato！欢迎来到我的星空——个人技术博客与数字花园。"
+	section="关于"
 >
-	<section class="surface-card">
-		<header class="page-header">
-			<h1 class="accent-title">关于本站</h1>
-			<p>这里是 Stellato 的学习知识库，持续记录与整理课程和工程笔记。</p>
+	<article class="surface-card about-card">
+		<header class="about-hero">
+			<div class="about-avatar-ring">
+				<img
+					src="/images/st_w.png"
+					alt="Stellato avatar"
+					width="144"
+					height="144"
+					loading="eager"
+					decoding="async"
+					class="about-avatar"
+				/>
+			</div>
+			<h1 class="about-title">关于</h1>
+			<p class="about-subtitle">Stellato 的星空 · 个人数字花园</p>
+			<div class="about-quick-links">
+				{github && (
+					<a
+						class="soft-tag"
+						href={github.url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Icon name="github" size={14} />
+						<span>GitHub</span>
+					</a>
+				)}
+				<a class="soft-tag" href="/notes/">
+					<Icon name="graph" size={14} />
+					<span>星空图谱</span>
+				</a>
+				<a class="soft-tag" href="/archive/">
+					<Icon name="calendar" size={14} />
+					<span>时间归档</span>
+				</a>
+				<a class="soft-tag" href="/rss.xml">
+					<Icon name="star" size={14} />
+					<span>RSS 订阅</span>
+				</a>
+			</div>
 		</header>
-		<article class="about-content article-body">
+
+		<div class="about-prose article-body">
 			<Content />
-		</article>
-	</section>
+		</div>
+	</article>
 </Layout>
 
 <style>
-	.about-content {
-		padding: 0;
-		line-height: 1.8;
-		max-width: 700px;
+	.about-card {
+		padding: 36px 40px 44px;
 	}
-	.about-content :global(h2) {
-		font-size: 1.3rem;
-		margin: 2rem 0 0.8rem;
+	.about-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding-bottom: 24px;
+		margin-bottom: 28px;
+		border-bottom: 1px solid var(--border-subtle);
 	}
-	.about-content :global(h2:first-child) {
-		margin-top: 0;
+	.about-avatar-ring {
+		width: 148px;
+		height: 148px;
+		padding: 4px;
+		border-radius: 50%;
+		background: linear-gradient(
+			135deg,
+			var(--accent),
+			color-mix(in oklab, var(--accent) 30%, transparent)
+		);
+		box-shadow: 0 10px 28px color-mix(in oklab, var(--accent) 20%, transparent);
+		margin-bottom: 18px;
 	}
-	.about-content :global(p) {
-		margin: 0.75rem 0 1rem;
+	.about-avatar {
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		object-fit: cover;
+		display: block;
+		background: var(--bg-surface);
 	}
-	.about-content :global(ul) {
-		padding-left: 1.3rem;
+	.about-title {
+		font-size: 28px;
+		letter-spacing: -0.02em;
+		margin: 0 0 6px;
 	}
-	.about-content :global(li) {
-		margin: 0.5rem 0;
+	.about-subtitle {
+		font-size: 14px;
+		color: var(--text-secondary);
+		margin: 0 0 16px;
 	}
-	.about-content :global(a) {
-		color: var(--accent);
-		text-decoration: underline;
-		text-underline-offset: 3px;
+	.about-quick-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px;
 	}
-	.about-content :global(code) {
-		overflow-wrap: anywhere;
-		font-size: 0.88em;
+	.about-prose {
+		max-width: 680px;
+		margin: 0 auto;
+		line-height: 1.85;
+	}
+	.about-prose :global(blockquote) {
+		margin: 0 0 28px;
+		padding: 14px 20px;
+		border-left: 4px solid var(--accent);
+		border-radius: 0 12px 12px 0;
+		background: var(--accent-bg);
+		color: var(--text-primary);
+		font-size: 16px;
+		font-weight: 500;
+	}
+	.about-prose :global(blockquote p) {
+		margin: 0;
+	}
+	.about-prose :global(h2) {
+		position: relative;
+		padding-left: 14px;
+		font-size: 20px;
+		margin: 30px 0 14px;
+		border: 0;
+		padding-bottom: 0;
+	}
+	.about-prose :global(h2::before) {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 4px;
+		height: 0.9em;
+		border-radius: 999px;
+		background: var(--accent);
+	}
+	.about-prose :global(p) {
+		margin: 10px 0 14px;
+	}
+	.about-prose :global(ul) {
+		list-style: none;
+		padding-left: 0;
+		margin: 12px 0 20px;
+		display: grid;
+		gap: 10px;
+	}
+	.about-prose :global(li) {
+		position: relative;
+		padding: 10px 14px 10px 28px;
+		border-radius: 12px;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border-subtle);
+		margin: 0;
+	}
+	.about-prose :global(li::before) {
+		content: "";
+		position: absolute;
+		left: 13px;
+		top: 20px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+	.about-prose :global(li strong) {
+		color: var(--text-primary);
+	}
+	@media (max-width: 720px) {
+		.about-card {
+			padding: 24px 20px 30px;
+		}
+		.about-avatar-ring {
+			width: 124px;
+			height: 124px;
+		}
 	}
 </style>

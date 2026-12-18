@@ -1,0 +1,171 @@
+---
+import type { KnowledgeGraph } from "../utils/content-utils";
+import Icon from "./Icon.astro";
+
+interface Props {
+	graph: KnowledgeGraph;
+	mode?: "global" | "local";
+	focusSlug?: string;
+}
+
+const { graph, mode = "global", focusSlug = "" } = Astro.props;
+const topicDotColors: Record<string, string> = {
+	"c-programming": "#0ea5e9",
+	embedded: "#10b981",
+	circuits: "#8b5cf6",
+	"math-physics": "#f59e0b",
+	"signals-communications": "#ec4899",
+	"tools-general": "#14b8a6",
+};
+const safeJson = JSON.stringify(graph).replaceAll("<", "\u003c");
+---
+
+<section
+	class:list={["knowledge-graph-shell", `graph-mode-${mode}`]}
+	data-knowledge-graph
+	data-graph-mode={mode}
+	data-focus-slug={focusSlug}
+	data-default-tags="true"
+	aria-label={mode === "global" ? "Obsidian 风格知识关系图谱" : "本文局部知识关系图"}
+	data-pagefind-ignore
+>
+	{mode === "global" ? (
+		<div class="graph-toolbar">
+			<div class="graph-search-wrap">
+				<Icon name="search" size={15} />
+				<input
+					type="search"
+					class="graph-search-input"
+					data-graph-search
+					placeholder="定位节点、文章或标签…"
+					aria-label="在知识图谱中搜索节点"
+				/>
+			</div>
+			<div class="graph-actions">
+				<button
+					type="button"
+					class="graph-pill is-active"
+					data-graph-toggle-tags
+					aria-pressed="true"
+					title="显示或隐藏标签节点"
+				>
+					<Icon name="tag" size={14} />
+					<span>标签节点</span>
+				</button>
+				<div class="graph-zoom-group" role="group" aria-label="图谱缩放控制">
+					<button
+						type="button"
+						class="graph-icon-btn"
+						data-graph-zoom-in
+						aria-label="放大图谱"
+						title="放大"
+					>
+						<Icon name="plus" size={15} />
+					</button>
+					<button
+						type="button"
+						class="graph-icon-btn"
+						data-graph-zoom-out
+						aria-label="缩小图谱"
+						title="缩小"
+					>
+						<Icon name="minus" size={15} />
+					</button>
+					<button
+						type="button"
+						class="graph-icon-btn"
+						data-graph-reset
+						aria-label="重置视角"
+						title="重置视角"
+					>
+						<Icon name="refresh" size={15} />
+					</button>
+					<button
+						type="button"
+						class="graph-icon-btn"
+						data-graph-expand
+						aria-pressed="false"
+						aria-label="切换全屏图谱"
+						title="全屏"
+					>
+						<Icon name="expand" size={15} />
+					</button>
+				</div>
+			</div>
+		</div>
+	) : (
+		<div class="local-graph-head">
+			<h2 class="accent-heading">关系星图</h2>
+			<a class="text-link small" href="/notes/">
+				全局图谱 <Icon name="arrow" size={13} />
+			</a>
+		</div>
+	)}
+
+	{mode === "global" && (
+		<div class="graph-legend" role="group" aria-label="按专栏高亮节点">
+			<button
+				type="button"
+				class="graph-topic-pill is-active"
+				data-graph-topic=""
+				aria-pressed="true"
+			>
+				全部领域
+			</button>
+			{graph.topics.map((topic) => (
+				<button
+					type="button"
+					class="graph-topic-pill"
+					data-graph-topic={topic.slug}
+					aria-pressed="false"
+				>
+					<span
+						class="topic-dot"
+						style={`background:${topicDotColors[topic.slug] || "#0ea5e9"}`}
+						aria-hidden="true"
+					/>
+					<span>{topic.title}</span>
+				</button>
+			))}
+		</div>
+	)}
+
+	<div class="graph-stage" data-graph-stage>
+		<canvas
+			class="graph-canvas"
+			data-graph-canvas
+			aria-label="知识节点关系画布"
+		/>
+		<div class="graph-hint" aria-hidden="true">
+			{mode === "global"
+				? "拖拽节点 · 滚轮缩放 · 悬停查看关联 · 点击直达文章"
+				: "悬停高亮关联 · 点击节点跳转"}
+		</div>
+		{mode === "global" && (
+			<div class="graph-stats" data-graph-stats aria-live="polite" />
+		)}
+		<aside class="graph-tooltip" data-graph-tooltip hidden>
+			<div class="graph-tip-meta" data-tip-meta />
+			<div class="graph-tip-title" data-tip-title />
+			<p class="graph-tip-desc" data-tip-desc />
+			<a class="text-link small" data-tip-link href="/notes/">阅读文章 →</a>
+		</aside>
+		<noscript>
+			<p class="graph-noscript">
+				当前环境未启用 JavaScript，可在下方完整列表中浏览所有文章与标签关系。
+			</p>
+		</noscript>
+	</div>
+
+	<script is:inline type="application/json" data-graph-data set:html={safeJson} />
+</section>
+
+<script>
+	import { mountKnowledgeGraph } from "../utils/knowledge-graph";
+
+	for (const el of document.querySelectorAll<HTMLElement>(
+		"[data-knowledge-graph]",
+	)) {
+		mountKnowledgeGraph(el);
+	}
+</script>

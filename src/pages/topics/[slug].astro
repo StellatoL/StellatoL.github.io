@@ -28,46 +28,41 @@ const resources = knowledge.resources.filter(
 <Layout
 	title={topic.title}
 	description={topic.description}
-	section="学习专题"
+	section="合集"
 >
 	<header class="surface-card page-header-card">
 		<nav class="breadcrumb" aria-label="面包屑">
-			<a href="/topics/">全部专题</a>
+			<a href="/topics/">专栏合集</a>
 			<span aria-hidden="true">/</span>
 			<span>{topic.title}</span>
 		</nav>
 		<h1 class="accent-title">{topic.title}</h1>
 		<p>{topic.description}</p>
-		<span class="stat-pill">{topic.posts.length} 篇笔记</span>
+		<div class="collection-meta-row">
+			<span class="stat-pill">{topic.posts.length} 篇文章</span>
+			<a class="text-link small" href={`/notes/?topic=${topic.slug}`}>
+				在图谱中查看此合集 →
+			</a>
+		</div>
 	</header>
-
-	<aside class="surface-card topic-overview">
-		<h2 class="accent-heading">开始之前</h2>
-		<p>{topic.prerequisites}</p>
-		<p class="small muted">
-			建议按下面的顺序阅读，也可以直接进入当前需要的内容。
-		</p>
-	</aside>
 
 	<section class="surface-card" aria-labelledby="path-heading">
 		<div class="section-heading">
-			<h2 id="path-heading" class="accent-heading">阅读路径</h2>
-			<a class="text-link small" href={`/notes/?topic=${topic.slug}`}>
-				筛选此专题 →
-			</a>
+			<h2 id="path-heading" class="accent-heading">合集目录</h2>
+			<span class="small muted">按推荐顺序排列</span>
 		</div>
 		{topic.posts.length ? (
-			<ol class="topic-path panel">
+			<ol class="timeline-list topic-path">
 				{topic.posts.map((post, index) => (
 					<li>
-						<NoteItem post={post} number={index + 1} />
+						<NoteItem post={post} compact number={index + 1} />
 					</li>
 				))}
 			</ol>
 		) : (
 			<div class="empty-state panel">
-				<h3>这个专题正在整理</h3>
-				<p>暂时没有公开笔记，可先浏览其他专题。</p>
+				<h3>这个合集正在整理中</h3>
+				<p>暂时没有公开文章，可以先看看其他合集或星空图谱。</p>
 			</div>
 		)}
 	</section>
@@ -75,8 +70,8 @@ const resources = knowledge.resources.filter(
 	{resources.length > 0 && (
 		<section class="surface-card" aria-labelledby="resources-heading">
 			<div class="section-heading">
-				<h2 id="resources-heading" class="accent-heading">相关课程资料</h2>
-				<a class="text-link small" href="/resources/">全部资源 →</a>
+				<h2 id="resources-heading" class="accent-heading">配套资料</h2>
+				<a class="text-link small" href="/resources/">全部资料 →</a>
 			</div>
 			<div class="resource-grid">
 				{resources.map((resource) => (
@@ -88,16 +83,12 @@ const resources = knowledge.resources.filter(
 </Layout>
 
 <style>
-	.topic-overview h2 {
-		font-size: 1.05rem;
-		margin: 0 0 0.7rem;
-	}
-	.topic-overview p {
-		line-height: 1.8;
-		margin-bottom: 0.5rem;
-	}
-	.topic-overview p:last-child {
-		margin-bottom: 0;
+	.collection-meta-row {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		flex-wrap: wrap;
+		margin-top: 14px;
 	}
 	.topic-path {
 		list-style: none;

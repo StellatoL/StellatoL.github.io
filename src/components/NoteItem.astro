@@ -1,6 +1,6 @@
 ---
 import type { PostForList } from "../utils/content-utils";
-import { getKnowledge, statusLabels } from "../utils/content-utils";
+import { getKnowledge } from "../utils/content-utils";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -11,57 +11,106 @@ interface Props {
 	publishedDate?: boolean;
 }
 
-const { post, number, featured = false, publishedDate = false } = Astro.props;
+const {
+	post,
+	compact = false,
+	number,
+	featured = false,
+	publishedDate = false,
+} = Astro.props;
 const topic = (await getKnowledge()).topics.find(
 	(item) => item.slug === post.data.topics[0],
 );
-const date = (
-	publishedDate
-		? post.data.published
-		: (post.data.updated ?? post.data.published)
-)
-	.toISOString()
-	.slice(0, 10);
+const dateObj = publishedDate
+	? post.data.published
+	: (post.data.updated ?? post.data.published);
+const date = dateObj.toISOString().slice(0, 10);
+const shortDate = date.slice(5);
+const visibleTags = post.data.tags.slice(0, 3);
 ---
 
-<article class:list={["note-item", { featured }]} data-note-slug={post.slug}>
-	<div class="note-row">
-		<div class="note-title">
-			{number !== undefined && (
-				<span class="list-number" aria-hidden="true">
-					{String(number).padStart(2, "0")}
-				</span>
-			)}
-			<h3>
-				<a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+{compact ? (
+	<article class="note-compact" data-note-slug={post.slug}>
+		<time
+			class="compact-date"
+			datetime={date}
+			title={!publishedDate && post.data.updated ? `更新于 ${date}` : `发布于 ${date}`}
+		>
+			{publishedDate ? shortDate : date}
+		</time>
+		<span class="timeline-dot" aria-hidden="true" />
+		<div class="compact-body">
+			<div class="compact-head">
+				{number !== undefined && (
+					<span class="list-number" aria-hidden="true">
+						{String(number).padStart(2, "0")}
+					</span>
+				)}
+				<h3>
+					<a href={`/posts/${post.slug}/`} class="compact-title">
+						{post.data.title}
+					</a>
+				</h3>
+			</div>
+			<div class="compact-meta">
+				{topic && (
+					<a class="meta-collection" href={`/topics/${topic.slug}/`}>
+						{topic.title}
+					</a>
+				)}
+				{visibleTags.map((tag) => (
+					<a
+						class="compact-tag"
+						href={`/archive/?tag=${encodeURIComponent(tag)}`}
+					>
+						#{tag}
+					</a>
+				))}
+			</div>
+		</div>
+	</article>
+) : (
+	<article class:list={["post-card", { "is-featured": featured }]} data-note-slug={post.slug}>
+		<div class="post-card-top">
+			<div class="post-card-meta">
+				<time
+					class="post-meta-item"
+					datetime={date}
+					title={!publishedDate && post.data.updated ? "最后更新" : "首次发表"}
+				>
+					<Icon name="calendar" size={14} />
+					<span>{date}</span>
+				</time>
+				{topic && (
+					<a class="post-meta-collection" href={`/topics/${topic.slug}/`}>
+						{topic.title}
+					</a>
+				)}
+				{featured && <span class="featured-pill">精选</span>}
+			</div>
+			<h3 class="post-card-title">
+				<a href={`/posts/${post.slug}/`}>
+					<span>{post.data.title}</span>
+					<span class="post-card-arrow" aria-hidden="true">
+						<Icon name="arrow" size={16} />
+					</span>
+				</a>
 			</h3>
 		</div>
-		{topic ? (
-			<a class="note-topic" href={`/topics/${topic.slug}/`}>
-				{topic.title}
-			</a>
-		) : (
-			<span class="note-topic">学习笔记</span>
+		{post.data.description && (
+			<p class="post-card-excerpt">{post.data.description}</p>
 		)}
-		<span class:list={["status", post.data.status]}>
-			{statusLabels[post.data.status]}
-		</span>
-		<time
-			class="note-date"
-			datetime={date}
-			title={!publishedDate && post.data.updated ? "最后更新" : "首次发表"}
-		>
-			{date}
-		</time>
-	</div>
-	{featured ? (
-		<p class="note-description">{post.data.description}</p>
-	) : (
-		<details class="note-summary">
-			<summary aria-label={`展开或收起「${post.data.title}」摘要`}>
-				<Icon name="chevron" size={16} />
-			</summary>
-			<p>{post.data.description}</p>
-		</details>
-	)}
-</article>
+		{visibleTags.length > 0 && (
+			<div class="post-card-tags">
+				{visibleTags.map((tag) => (
+					<a
+						class="soft-tag"
+						href={`/archive/?tag=${encodeURIComponent(tag)}`}
+					>
+						#{tag}
+					</a>
+				))}
+			</div>
+		)}
+	</article>
+)}

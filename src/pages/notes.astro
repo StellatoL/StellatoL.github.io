@@ -1,72 +1,43 @@
 ---
+import KnowledgeGraph from "@components/KnowledgeGraph.astro";
 import NoteItem from "@components/NoteItem.astro";
 import Layout from "@layouts/Layout.astro";
-import { getKnowledge, statusLabels } from "@utils/content-utils";
+import { getKnowledge } from "@utils/content-utils";
 
-const { posts, topics } = await getKnowledge();
-const kinds = [
-	{ value: "note", label: "学习笔记" },
-	{ value: "resource", label: "课程导读" },
-];
+const { posts, topics, graph } = await getKnowledge();
+const directLinksCount = graph.edges.filter(
+	(edge) => edge.kind === "link",
+).length;
+const tagCount = graph.nodes.filter((node) => node.type === "tag").length;
 ---
 
 <Layout
-	title="全部笔记"
-	description="按专题、整理状态和内容类型查找课程笔记与技术记录。"
-	section="知识库"
+	title="星空图谱"
+	description="以 Obsidian 风格的知识关系图谱浏览所有文章、双链与标签关联。"
+	section="图谱"
 >
-	<section class="surface-card" data-filter-list="notes" aria-label="笔记列表与筛选">
-		<header class="page-header">
-			<h1 class="accent-title">
-				全部笔记<span class="muted"> / {posts.length}</span>
-			</h1>
-			<p>按专题、整理状态和内容类型查找笔记。可同时选择多个条件。</p>
-		</header>
-
-		<form class="filters panel" data-filter-form action="/notes/" method="get">
-			<fieldset class="filter-group" disabled>
-				<legend>专题</legend>
-				<div class="filter-options">
-					{topics.map((topic) => (
-						<label class="filter-chip">
-							<input type="checkbox" name="topic" value={topic.slug} />
-							<span>{topic.title}</span>
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<fieldset class="filter-group" disabled>
-				<legend>状态</legend>
-				<div class="filter-options">
-					{Object.entries(statusLabels).map(([value, label]) => (
-						<label class="filter-chip">
-							<input type="checkbox" name="status" value={value} />
-							<span>{label}</span>
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<fieldset class="filter-group" disabled>
-				<legend>类型</legend>
-				<div class="filter-options">
-					{kinds.map((kind) => (
-						<label class="filter-chip">
-							<input type="checkbox" name="kind" value={kind.value} />
-							<span>{kind.label}</span>
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<noscript>
-				<p class="small muted">
-					当前显示全部笔记，可使用浏览器页面查找定位内容。
+	<section class="surface-card graph-page-card" aria-label="知识关系图谱">
+		<header class="graph-page-header">
+			<div>
+				<h1 class="accent-title">星空图谱</h1>
+				<p>
+					共收录 {posts.length} 篇文章、{directLinksCount} 条站内双链与 {tagCount} 个标签。悬停节点可点亮关联脉络，点击直达对应内容。
 				</p>
-			</noscript>
-		</form>
+			</div>
+		</header>
+		<KnowledgeGraph graph={graph} mode="global" />
+	</section>
 
+	<section
+		class="surface-card notes-directory-card"
+		data-filter-list="notes"
+		aria-labelledby="notes-directory-heading"
+	>
 		<div class="section-heading">
 			<div>
-				<h2 class="accent-heading">笔记索引</h2>
+				<h2 id="notes-directory-heading" class="accent-heading">
+					节点目录
+				</h2>
 				<p class="small muted" data-filter-summary>显示全部笔记</p>
 			</div>
 			<div class="filter-results">
@@ -84,7 +55,26 @@ const kinds = [
 			</div>
 		</div>
 
-		<div class="notes-list panel">
+		<form class="filters compact-filters" data-filter-form action="/notes/" method="get">
+			<fieldset class="filter-group" disabled>
+				<legend>按专栏筛选</legend>
+				<div class="filter-options">
+					{topics.map((topic) => (
+						<label class="filter-chip">
+							<input type="checkbox" name="topic" value={topic.slug} />
+							<span>{topic.title}</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+			<noscript>
+				<p class="small muted">
+					当前显示全部文章，可使用浏览器页面查找定位内容。
+				</p>
+			</noscript>
+		</form>
+
+		<div class="timeline-list">
 			{posts.map((post) => (
 				<div
 					data-list-item
@@ -94,14 +84,14 @@ const kinds = [
 					data-category={post.data.category || ""}
 					data-tags={JSON.stringify(post.data.tags)}
 				>
-					<NoteItem post={post} />
+					<NoteItem post={post} compact />
 				</div>
 			))}
 		</div>
 
 		<div class="empty-state panel" data-empty-state hidden>
-			<h2>没有符合条件的笔记</h2>
-			<p>试着减少筛选条件，或清除筛选查看全部内容。</p>
+			<h3>没有符合条件的文章</h3>
+			<p>可以减少筛选条件，或清除筛选查看全部节点。</p>
 		</div>
 	</section>
 </Layout>
@@ -114,19 +104,23 @@ const kinds = [
 </script>
 
 <style>
-	.page-header h1 span {
-		font-size: 0.55em;
-		font-weight: 400;
-		vertical-align: middle;
+	.graph-page-header {
+		margin-bottom: 18px;
+	}
+	.graph-page-header p {
+		margin-top: 8px;
+		color: var(--text-secondary);
+		font-size: 14px;
+		line-height: 1.7;
 	}
 	.filter-results {
 		display: flex;
-		gap: 1rem;
 		align-items: center;
+		gap: 1rem;
 		flex-wrap: wrap;
 	}
 	.section-heading p {
-		margin: 0.4rem 0 0;
+		margin: 0.3rem 0 0;
 	}
 	[hidden] {
 		display: none !important;

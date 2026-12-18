@@ -1,5 +1,6 @@
 ---
 import type { PostForList } from "../utils/content-utils";
+import Icon from "./Icon.astro";
 
 interface Props {
 	posts: PostForList[];
@@ -18,9 +19,14 @@ const titles = Object.fromEntries(
 	data-titles={JSON.stringify(titles)}
 	aria-labelledby="reading-title"
 >
-	<div class="section-heading">
-		<h2 id="reading-title" class="accent-heading">最近阅读</h2>
-		<button id="clear-reading" class="text-link small">清除本机记录</button>
+	<div class="recent-head">
+		<div class="recent-title-group">
+			<Icon name="clock" size={16} />
+			<h2 id="reading-title">继续阅读</h2>
+		</div>
+		<button id="clear-reading" type="button" class="text-link small">
+			清除记录
+		</button>
 	</div>
 	<div class="recent-list"></div>
 </section>
@@ -29,11 +35,11 @@ const titles = Object.fromEntries(
 	import { clearHistory, readHistory } from "../utils/reading-history";
 
 	function formatProgress(progress: number): string {
-		if (progress >= 0.95) return "已读完 · 回顾笔记 →";
+		if (progress >= 0.95) return "已读完 · 回顾 →";
 		if (progress >= 0.05) {
-			return `上次读至 ${Math.round(progress * 100)}% · 继续阅读 →`;
+			return `读至 ${Math.round(progress * 100)}% · 继续 →`;
 		}
-		return "近期浏览 · 继续阅读 →";
+		return "近期浏览 · 继续 →";
 	}
 
 	const section = document.querySelector<HTMLElement>("#recent-reading");
@@ -55,7 +61,9 @@ const titles = Object.fromEntries(
 					item.progress >= 0.05
 						? `/posts/${item.slug}/?resume=1`
 						: `/posts/${item.slug}/`;
-				link.append(document.createTextNode(titles[item.slug]));
+				const titleSpan = document.createElement("strong");
+				titleSpan.textContent = titles[item.slug];
+				link.append(titleSpan);
 
 				const info = document.createElement("span");
 				info.textContent = formatProgress(item.progress);

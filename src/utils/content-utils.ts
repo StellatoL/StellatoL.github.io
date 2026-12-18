@@ -5,7 +5,10 @@ import { getKnowledge } from "./knowledge-utils";
 const UNCATEGORIZED = "未分类";
 
 export type {
+	GraphEdge,
+	GraphNode,
 	Knowledge,
+	KnowledgeGraph,
 	KnowledgeResource,
 	KnowledgeTopic,
 } from "./knowledge-utils";
